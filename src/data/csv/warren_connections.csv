@@ -1,2 +1,4 @@
 id;from_region_id;to_region_id;connection_type;data_status;placeholder_fields
-warren_connection_001;PROTOTYPE_PLACEHOLDER;PROTOTYPE_PLACEHOLDER;PROTOTYPE_PLACEHOLDER;prototype_placeholder;from_region_id|to_region_id|connection_type
+route_start_telas;surface_start;warren_telas;overworld;confirmed;NONE
+route_telas_imperial;warren_telas;warren_imperial;directed;confirmed;NONE
+route_imperial_goal;warren_imperial;surface_goal;overworld;confirmed;NONE

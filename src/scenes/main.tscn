@@ -32,6 +32,10 @@ text = "Söldnerdistrikt"
 layout_mode = 2
 text = "Wagenbauer"
 
+[node name="RoutePlanningButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Routenplanung"
+
 [node name="CampaignStatusLabel" type="Label" parent="VBoxContainer"]
 layout_mode = 2
 text = "Kampagnenzustand wird initialisiert..."
@@ -90,7 +94,52 @@ text = "Geldbewegungen"
 [node name="LedgerLabel" type="Label" parent="Content/TradePanel"]
 layout_mode = 2
 
+[node name="TravelPanel" type="VBoxContainer" parent="Content"]
+visible = false
+layout_mode = 2
+
+[node name="TravelHeader" type="Label" parent="Content/TravelPanel"]
+layout_mode = 2
+text = "Routenplanung und Reise"
+
+[node name="RouteLabel" type="Label" parent="Content/TravelPanel"]
+layout_mode = 2
+text = "Route noch nicht geplant"
+
+[node name="PlanRouteButton" type="Button" parent="Content/TravelPanel"]
+layout_mode = 2
+text = "Route anzeigen"
+
+[node name="StartTravelButton" type="Button" parent="Content/TravelPanel"]
+layout_mode = 2
+text = "Reise starten"
+
+[node name="PauseTravelButton" type="Button" parent="Content/TravelPanel"]
+layout_mode = 2
+text = "Pause"
+
+[node name="AdvanceTravelDayButton" type="Button" parent="Content/TravelPanel"]
+layout_mode = 2
+text = "Nächster Reisetag"
+
+[node name="TravelStatusLabel" type="Label" parent="Content/TravelPanel"]
+layout_mode = 2
+
+[node name="TravelEventLabel" type="Label" parent="Content/TravelPanel"]
+layout_mode = 2
+
+[node name="ResolveTravelEventButton" type="Button" parent="Content/TravelPanel"]
+visible = false
+layout_mode = 2
+text = "Ereignis bestätigen"
+
 [connection signal="pressed" from="VBoxContainer/TradeDistrictButton" to="." method="_on_trade_district_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/MercenaryDistrictButton" to="." method="_on_mercenary_district_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/WagonBuilderButton" to="." method="_on_wagon_builder_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/RoutePlanningButton" to="." method="_on_route_planning_button_pressed"]
 [connection signal="pressed" from="Content/TradePanel/PurchaseButton" to="." method="_on_purchase_button_pressed"]
+[connection signal="pressed" from="Content/TravelPanel/PlanRouteButton" to="." method="_on_plan_route_button_pressed"]
+[connection signal="pressed" from="Content/TravelPanel/StartTravelButton" to="." method="_on_start_travel_button_pressed"]
+[connection signal="pressed" from="Content/TravelPanel/PauseTravelButton" to="." method="_on_pause_travel_button_pressed"]
+[connection signal="pressed" from="Content/TravelPanel/AdvanceTravelDayButton" to="." method="_on_advance_travel_day_button_pressed"]
+[connection signal="pressed" from="Content/TravelPanel/ResolveTravelEventButton" to="." method="_on_resolve_travel_event_button_pressed"]

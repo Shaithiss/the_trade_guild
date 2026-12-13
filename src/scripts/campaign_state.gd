@@ -90,3 +90,28 @@ func record_money_change(kind: String, description: String, delta: int) -> bool:
 		}
 	)
 	return true
+
+
+func advance_world_day() -> bool:
+	var seasons := ["spring", "summer", "autumn", "winter"]
+	var current_season_index: int = seasons.find(world_season)
+	if (
+		current_season_index < 0
+		or days_per_season < 1
+		or world_day < 1
+		or world_day > days_per_season
+	):
+		push_error("Der Kampagnenkalender enthält einen ungültigen Tag oder eine ungültige Jahreszeit.")
+		return false
+
+	if world_day < days_per_season:
+		world_day += 1
+		return true
+
+	world_day = 1
+	if current_season_index == seasons.size() - 1:
+		world_season = seasons[0]
+		world_year += 1
+	else:
+		world_season = seasons[current_season_index + 1]
+	return true

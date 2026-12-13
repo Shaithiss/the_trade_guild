@@ -17,6 +17,24 @@ Diese Punkte sind im Game Design Document ausdrücklich offen oder für eine ein
     Gegenstände ohne numerischen Preis sind nicht kaufbar. Die konkreten Preise sind noch nicht
     als Balancing bestätigt.
 
+## Für Phase 4 festgelegt
+
+13. **Prototyp-Route:** Aktiver Pfad ist Oberwelt-Start → Telas → Imperial Warren →
+    Oberwelt-Ziel. Zusätzliche Datensätze können in den CSVs inaktiv verbleiben und später
+    aktiviert werden.
+22. **Weltzeit:** Der Prototyp schreitet manuell mit einem Reisetag pro Aktion fort. Ein
+    Echtzeitmodus ist zurückgestellt.
+
+### Vorläufige, konfigurierbare Reiseannahmen
+
+- Oberwelt: insgesamt drei Tage je Gewirr im Pfad, gleichmässig auf Oberweltabschnitte verteilt.
+- Gewirr: zwei Durchquerungstage je aktivem Gewirr.
+- Vorräte: ein Vorrat je Wagen und Reisetag; ohne ausreichenden Vorrat bleibt Weltzeit unverändert
+  und die Reise pausiert.
+- Ereignisse: 20 % Chance je Reisetag; die vier CSV-Ereignisse haben gleiche Auswahlgewichte.
+- Die Reiseannahmen sind technische Prototypwerte, keine bestätigten Balancingregeln. Sie können
+  in `data/csv/economy_rules.csv`, `warrens.csv` und `events.csv` geändert werden.
+
 ## Im GDD ausdrücklich als offen markiert
 
 1. **Niederlage und Tod:** Was passiert, wenn Gesellschafter sterben?
@@ -33,7 +51,6 @@ Diese Punkte sind im Game Design Document ausdrücklich offen oder für eine ein
 
 ## Zusätzliche Präzisierungen für die Implementierung
 
-13. **Prototyp-Gewirre:** Welche zwei Gewirre werden umgesetzt und welche konkreten Werte/Verbindungen besitzen sie?
 14. **Gegner:** Welche drei Gegnertypen sind im Prototyp enthalten und welche Werte/Fähigkeiten haben sie?
 16. **Fristformel:** Wie genau wird die Tabelle auf Seite 10 angewendet? Bedeutet „±1 Tag“ eine Abweichung von einem Tag vor oder nach dem Termin? Wie wird eine frühere Ankunft bei exakter Frist bewertet?
 17. **Warenverlust:** Wie wird Teilverlust in die Auszahlung eingerechnet und wie wird der zurückzulassende Anteil bei Flucht bestimmt?
@@ -41,12 +58,12 @@ Diese Punkte sind im Game Design Document ausdrücklich offen oder für eine ein
 19. **Permanente Verletzung:** Die Formulierung „Ab 50 % Leben“ ist mehrdeutig. Bezieht sie sich auf aktuelle Lebenspunkte oder erlittenen Schaden?
 20. **Panik:** Wie stark steigt Panik durch konkrete Ereignisse und wie schnell sinkt sie in Erholungseinrichtungen?
 21. **Erfahrung:** Wie viel Erfahrung wird pro Missionstag vergeben und wie funktionieren Levelkurve/Spezialisierungen?
-22. **Weltzeit:** Wie schnell läuft Zeit zwischen Tagesabschlüssen? Das GDD beschreibt lineare, pausierbare Zeit und Tagesphasen, aber keine Echtzeitgeschwindigkeit.
 23. **Gildenanweisungen:** Welche konkreten wöchentlichen Effekte und Abgabenwerte gelten?
 24. **Kredite:** Welche Zinsen, Rückzahlungsfristen und Folgen bei Nichtzahlung gelten?
 26. **Wagenkapazitäten:** Wie viele Wachen und Pferde kann der Prototyp-Wagen tatsächlich aufnehmen? Die Besatzungsübersicht verwendet vorläufig `PROTOTYPE_PLACEHOLDER`-Kapazitäten von drei Wachen und zwei Pferden; sie sind keine kanonischen Fahrzeugwerte.
 28. **Beförderungsmissionen:** Wie wird Prestige gemessen und wie hoch ist der Prestigeverlust bei einem Fehlschlag?
 29. **Missionstermine und Routen:** Welche Liefermengen, Fristen und Zielregionen erhalten die drei Phase-3-Prototypmissionen? Diese Angaben werden für Reise und Lieferung benötigt und sind bis zu den entsprechenden Phasen zurückgestellt.
+30. **Reiseereignisse:** Welche konkreten Auswirkungen und Spielerentscheidungen haben Hindernisse, Wagenereignisse und Händler? Die Phase-4-Auswahl pausiert derzeit nur und die Effekte bleiben Platzhalter.
 
 ## Umgang mit offenen Punkten
 

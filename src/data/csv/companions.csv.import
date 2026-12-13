@@ -2,11 +2,11 @@
 
 importer="csv_translation"
 type="Translation"
-uid="uid://dxc0g64h2mutt"
+uid="uid://c61dxiywhrav2"
 
 [deps]
 
-source_file="res://data/csv/compagnions.csv"
+source_file="res://data/csv/companions.csv"
 
 [params]
 

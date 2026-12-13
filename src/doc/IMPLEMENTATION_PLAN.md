@@ -47,6 +47,12 @@ Die Umsetzung erfolgt in kleinen, testbaren Inkrementen. Reihenfolge priorisiert
 
 **Abnahme:** Spieler kann eine Route planen und eine Reise bis zum Ereignis oder Ziel durchführen.
 
+**Umgesetzt:** `RouteGraph` und `TravelSystem` laden aktive Knoten sowie explizite Verbindungen
+aus CSV. Der Prototyp-Pfad führt von der Oberwelt über Telas und Imperial Warren zurück zur
+Oberwelt. Reisetage werden manuell einzeln fortgeschaltet; Ereignisse pausieren die Reise.
+Vorratsverbrauch, Ereignischance, Ereignisgewichte und Warren-Durchquerungszeiten sind in den CSVs
+konfigurierbar und als vorläufig markiert, soweit sie nicht ausdrücklich festgelegt wurden.
+
 ## Phase 5 — Kampf
 
 - Horizontale Kampfszene.

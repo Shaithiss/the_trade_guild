@@ -49,9 +49,15 @@ Panikstufen und Schwellen exakt nach `GAME_DESIGN.md` darstellen. Panik kann in 
 
 ## Routen und Gewirre
 
-Route als gerichteten Graphen modellieren. Nur explizit definierte Kanten sind befahrbar. Gewirre enthalten Durchquerungsdauer, Gefahren, Gegnertypen, magische Anforderungen, Eigenschaften, Vorteile und Ressourcen. Die konkrete Karte und Daten der beiden Prototyp-Gewirre müssen noch festgelegt werden.
+Route als gerichteten Graphen modellieren. Nur explizit definierte Kanten sind befahrbar. Gewirre enthalten Durchquerungsdauer, Gefahren, Gegnertypen, magische Anforderungen, Eigenschaften, Vorteile und Ressourcen.
 
 Oberwelt ist langsamer und vergleichsweise sicher. Magiertod beendet den Aufenthalt im Gewirr und zwingt den Wagen an die Oberfläche.
+
+Der Phase-4-Prototyp verwendet die aktive Kette Oberwelt-Start → Telas → Imperial Warren →
+Oberwelt-Ziel. Weitere vorhandene Einträge sind als nicht aktiv gekennzeichnet. Die Oberweltdauer
+beträgt vorläufig drei Tage je Gewirr im Pfad, gleichmässig auf Oberweltabschnitte verteilt;
+Gewirr-Durchquerungen sind mit je zwei Tagen vorläufig konfiguriert. Nicht bestätigte Werte bleiben
+in den CSVs als Platzhalter markiert.
 
 ## Reiseereignisse
 
@@ -61,7 +67,16 @@ Unterstützte Ereigniskategorien:
 - Wagenereignis,
 - illegaler Händler.
 
-Ereignisse müssen pausierbar sein und eine explizite Spielerentscheidung unterstützen, sofern im Design vorgesehen. Ereigniswahrscheinlichkeiten sind nicht spezifiziert.
+Ereignisse werden im Prototyp zufällig mit einer vorläufigen Chance von 20 % je Reisetag
+ausgewählt; die vier Einträge haben vorläufig gleiche Gewichte. Ein ausgelöstes Ereignis pausiert
+die Reise und kann bestätigt werden. Seine konkreten Auswirkungen sind noch Platzhalter; Kämpfe
+und sonstige Konsequenzen gehören in spätere Phasen.
+Die Zufallsquelle kann über einen Seed initialisiert werden, damit Reiseabläufe reproduzierbar
+getestet werden können.
+
+Der Vorratsverbrauch ist vorläufig ein Vorrat je Wagen und Reisetag. Ohne genügend Vorräte wird
+der nächste Tag nicht fortgeschrieben. Beide Zahlenwerte sind in `data/csv/economy_rules.csv`
+konfigurierbar und nicht als endgültiges Balancing bestätigt.
 
 ## Kampf
 

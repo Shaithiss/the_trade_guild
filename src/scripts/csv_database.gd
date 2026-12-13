@@ -112,6 +112,9 @@ const REQUIRED_COLUMNS: Dictionary = {
 	"warrens": [
 		"id",
 		"name_de",
+		"region_type",
+		"route_role",
+		"route_enabled",
 		"traversal_days",
 		"danger_level",
 		"enemy_ids",
@@ -338,6 +341,18 @@ func _validate_keys_and_values() -> bool:
 			var data_status: String = row["data_status"]
 			if data_status != "confirmed" and data_status != "prototype_placeholder":
 				return _report_error_bool("Ungültiger data_status in %s: %s." % [table_name, record_key])
+			if table_name == "warrens":
+				if not ["surface", "warren"].has(row["region_type"]):
+					return _report_error_bool("Ungültiger region_type in warrens/%s." % record_key)
+				if not ["start", "destination", "NONE"].has(row["route_role"]):
+					return _report_error_bool("Ungültiger route_role in warrens/%s." % record_key)
+				if not ["true", "false"].has(row["route_enabled"].to_lower()):
+					return _report_error_bool("Ungültiger route_enabled-Wert in warrens/%s." % record_key)
+			if table_name == "warren_connections":
+				if not ["overworld", "directed", "bidirectional"].has(row["connection_type"]):
+					return _report_error_bool(
+						"Ungültiger Verbindungstyp in warren_connections/%s." % record_key
+					)
 			var placeholder_fields := _placeholder_field_list(row)
 			if data_status == "prototype_placeholder":
 				placeholder_count += 1

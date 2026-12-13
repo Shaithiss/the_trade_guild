@@ -172,6 +172,11 @@ Jedes Gewirr besitzt eigene Durchquerungsdauer, Gefahrenstufe, Gegnertypen, magi
 
 Eine Route mit nur einem Gewirr kann besonders kurz, aber schwierig sein. Eine Route über mehrere Gewirre kann sicherer, aber zeitintensiver sein.
 
+Für Phase 4 wurde als editierbarer Prototyp-Pfad Oberwelt-Start → Telas → Imperial Warren →
+Oberwelt-Ziel festgelegt. Weitere Regions- und Verbindungsdatensätze bleiben in den CSVs inaktiv,
+bis sie ausdrücklich für eine Route aktiviert werden. Der Weltzeit-Schritt erfolgt zunächst
+manuell tageweise; ein Echtzeitmodus ist nicht festgelegt.
+
 ### Reiseereignisse
 
 - Gegnergruppe oder Hinterhalt: Kampf.

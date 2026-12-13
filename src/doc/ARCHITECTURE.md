@@ -84,7 +84,19 @@ Die konkreten Klassen- und Node-Namen dürfen an den bestehenden Code angepasst 
 
 Es gibt eine gemeinsame Weltzeit für alle Wagen. Zeitfortschritt sollte zentral gesteuert werden, nicht durch unabhängige Timer pro Wagen. Der Tagesabschluss verarbeitet alle aktiven Wagen konsistent: Reisefortschritt, Verbrauch, Erfahrung und andere tägliche Effekte. Bei wichtigen Ereignissen wird die Zeit angehalten.
 
-Für den Prototyp reicht ein diskretes Tagesmodell, solange es die im GDD geforderte pausierbare gemeinsame Zeit und Tagesplanung unterstützt. Eine Echtzeit-Simulation innerhalb eines Tages ist nicht spezifiziert.
+Für den Prototyp gilt ein manuelles Tagesmodell: Jeder Reiseschritt schreibt genau einen Tag auf
+der gemeinsamen Kampagnenzeit fort. Die Reise kann pausiert werden; ein wichtiges Ereignis pausiert
+sie automatisch. Echtzeit-Fortschritt ist nicht implementiert.
+
+Der vorläufige Vorratsverbrauch beträgt einen Vorrat je Wagen und Reisetag. Bei unzureichenden
+Vorräten wird der Schritt ohne Zeit- oder Ressourcenänderung abgelehnt. Verbrauch und
+Ereigniswerte stehen als konfigurierbare CSV-Prototypwerte in `economy_rules.csv`.
+
+Der `RouteGraph` verwendet ausschliesslich aktive, explizit eingetragene Verbindungen.
+`TravelSystem` berechnet die Oberweltdauer anhand der Zahl der Gewirre und der konfigurierten Tage
+je Gewirr; Durchquerungszeiten der Gewirre kommen aus deren CSV-Datensätzen. Ereignisse werden pro
+Reisetag anhand einer konfigurierten Chance zufällig ausgewählt und pausieren bis zur Bestätigung.
+Ihre konkreten Folgen bleiben Platzhalter für spätere Phasen.
 
 ## 6. Datengetriebene Inhalte
 

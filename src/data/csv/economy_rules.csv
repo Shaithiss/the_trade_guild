@@ -8,3 +8,6 @@ starting_season;spring;confirmed;NONE
 days_per_season;20;confirmed;NONE
 seasons_per_year;4;confirmed;NONE
 mission_advance_percent;50;confirmed;NONE
+overworld_days_per_warren;3;confirmed;NONE
+travel_supplies_per_day;1;prototype_placeholder;value
+travel_event_chance_percent;20;prototype_placeholder;value

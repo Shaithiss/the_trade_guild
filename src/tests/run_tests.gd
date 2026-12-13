@@ -5,6 +5,8 @@ const CsvDatabaseScript = preload("res://scripts/csv_database.gd")
 const GameModels = preload("res://scripts/game_models.gd")
 const MissionSystemScript = preload("res://scripts/mission_system.gd")
 const EconomySystemScript = preload("res://scripts/economy_system.gd")
+const RouteGraphScript = preload("res://scripts/route_graph.gd")
+const TravelSystemScript = preload("res://scripts/travel_system.gd")
 const PrototypeRosterScript = preload("res://data/prototype_roster.gd")
 const MainScene = preload("res://scenes/main.tscn")
 
@@ -30,6 +32,7 @@ func _run() -> void:
 	_test_model_contracts()
 	_test_prototype_roster_validation()
 	_test_phase_three_systems()
+	_test_phase_four_systems()
 	await _test_main_scene()
 
 	if _failures == 0:
@@ -53,7 +56,7 @@ func _test_csv_database() -> void:
 	_expect(_csv_database.get_all("abilities").size() == 5, "ability definitions load")
 	_expect(_csv_database.get_all("companions").size() == 5, "companion definitions load")
 	_expect(_csv_database.get_all("districts").size() == 3, "district definitions load")
-	_expect(_csv_database.get_all("economy_rules").size() == 9, "economy rules load")
+	_expect(_csv_database.get_all("economy_rules").size() == 12, "economy rules load")
 	_expect(_csv_database.get_all("enemies").size() == 3, "GDD enemy examples load")
 	_expect(_csv_database.get_all("events").size() == 4, "GDD event examples load")
 	_expect(_csv_database.get_all("horses").size() == 2, "horse definitions load")
@@ -61,10 +64,10 @@ func _test_csv_database() -> void:
 	_expect(_csv_database.get_all("missions").size() == 6, "mission definitions load")
 	_expect(_csv_database.get_all("traits").size() == 7, "trait definitions load")
 	_expect(_csv_database.get_all("vehicles").size() == 1, "vehicle definition loads")
-	_expect(_csv_database.get_all("warrens").size() == 4, "GDD warren examples load")
+	_expect(_csv_database.get_all("warrens").size() == 8, "prototype and inactive region definitions load")
 	_expect(
-		_csv_database.get_all("warren_connections").size() == 1,
-		"connection placeholder loads"
+		_csv_database.get_all("warren_connections").size() == 3,
+		"prototype route connections load"
 	)
 
 	var mage := _csv_database.get_by_id("companions", "prototype_mage")
@@ -296,6 +299,89 @@ func _test_phase_three_systems() -> void:
 	_expect(poor_state.money == 1, "unaffordable purchase does not change money")
 
 
+func _test_phase_four_systems() -> void:
+	var route_graph := RouteGraphScript.new(_csv_database)
+	var route: Array[String] = route_graph.find_route("surface_start", "surface_goal")
+	_expect(
+		route == ["surface_start", "warren_telas", "warren_imperial", "surface_goal"],
+		"route planner follows only the configured prototype path"
+	)
+	_expect(
+		route_graph.find_route("surface_start", "warren_denum").is_empty(),
+		"disabled regions cannot be reached through the route graph"
+	)
+
+	var campaign = CampaignStateScript.create_prototype(_csv_database)
+	var travel = TravelSystemScript.new(_csv_database, campaign, 2468, 100)
+	var unavailable_route: Dictionary = travel.start_route("surface_start", "warren_denum")
+	_expect(not unavailable_route["ok"], "travel rejects routes without explicit active connections")
+	_expect(not travel.get_status()["is_traveling"], "rejected routes do not start travel")
+	_expect(
+		travel.get_planned_total_days("surface_start", "surface_goal") == 10,
+		"route duration combines configured overworld and provisional warren days"
+	)
+	var start_result: Dictionary = travel.start_route("surface_start", "surface_goal")
+	_expect(start_result["ok"], "valid prototype route can be started")
+	_expect(start_result["total_days"] == 10, "started route reports total travel time")
+	_expect(travel.get_status()["is_traveling"], "travel system tracks active travel")
+	_expect(travel.set_paused(true), "player can pause the shared travel clock")
+	var manually_paused: Dictionary = travel.advance_day()
+	_expect(not manually_paused["ok"], "manual pause prevents day advancement")
+	_expect(campaign.world_day == 12, "manual pause leaves the shared calendar unchanged")
+	_expect(travel.set_paused(false), "player can resume a manually paused journey")
+
+	var first_day: Dictionary = travel.advance_day()
+	_expect(first_day["ok"], "one travel-day step advances successfully")
+	_expect(campaign.world_day == 13, "travel advances the shared campaign calendar")
+	_expect(campaign.supplies == 19, "travel consumes the provisional daily supply amount")
+	_expect(not first_day["event"].is_empty(), "configured random travel event is generated")
+	_expect(travel.get_status()["is_paused"], "important travel event pauses travel")
+
+	var blocked_by_event: Dictionary = travel.advance_day()
+	_expect(not blocked_by_event["ok"], "travel cannot progress while an event is unresolved")
+	_expect(campaign.world_day == 13, "blocked travel does not advance world time")
+	_expect(campaign.supplies == 19, "blocked travel consumes no additional supplies")
+	_expect(travel.acknowledge_event(), "placeholder event can be acknowledged")
+	_expect(travel.set_paused(false), "travel can resume after event acknowledgement")
+
+	var advanced_days := 1
+	var encountered_events := 1
+	while travel.get_status()["is_traveling"]:
+		var day_result: Dictionary = travel.advance_day()
+		_expect(day_result["ok"], "travel progresses one day at a time")
+		advanced_days += 1
+		if not day_result["event"].is_empty():
+			encountered_events += 1
+			_expect(travel.get_status()["is_paused"], "each generated event pauses travel")
+			_expect(travel.acknowledge_event(), "generated event can be acknowledged")
+			if travel.get_status()["is_traveling"]:
+				_expect(travel.set_paused(false), "travel resumes after each acknowledged event")
+
+	_expect(advanced_days == 10, "route completes after its configured travel days")
+	_expect(encountered_events > 0, "travel events occur during the journey")
+	_expect(not travel.get_status()["is_traveling"], "travel stops upon reaching the destination")
+	_expect(campaign.world_day == 2, "calendar rolls from spring into the next season")
+	_expect(campaign.world_season == "summer", "season advances at its configured boundary")
+	_expect(campaign.supplies == 10, "daily travel consumption is applied exactly once per day")
+
+	var exhausted_campaign := CampaignStateScript.new(0, 0, 0, 12)
+	var exhausted_travel := TravelSystemScript.new(_csv_database, exhausted_campaign, 1, 0)
+	_expect(
+		exhausted_travel.start_route("surface_start", "surface_goal")["ok"],
+		"route can be planned before checking the daily supply balance"
+	)
+	var exhausted_result: Dictionary = exhausted_travel.advance_day()
+	_expect(not exhausted_result["ok"], "travel stops when the configured daily supplies are unavailable")
+	_expect(exhausted_campaign.world_day == 12, "supply shortage leaves shared time unchanged")
+	_expect(exhausted_campaign.supplies == 0, "supply shortage never makes resources negative")
+
+	var year_boundary = CampaignStateScript.new(0, 0, 0, 20, 923, "winter")
+	_expect(year_boundary.advance_world_day(), "valid world day can advance")
+	_expect(year_boundary.world_day == 1, "new season starts on day one")
+	_expect(year_boundary.world_season == "spring", "winter rolls over to spring")
+	_expect(year_boundary.world_year == 924, "year increments after winter")
+
+
 func _test_main_scene() -> void:
 	var main = MainScene.instantiate() as Control
 	root.add_child(main)
@@ -401,6 +487,22 @@ func _test_main_scene() -> void:
 		content_label.text.contains("Ungültige Wagenkonfiguration"),
 		"wagon view reports invalid roster errors"
 	)
+
+	var route_button := main.get_node("VBoxContainer/RoutePlanningButton") as Button
+	route_button.emit_signal("pressed")
+	var travel_panel := main.get_node("Content/TravelPanel") as VBoxContainer
+	_expect(travel_panel.visible, "route planning opens the travel panel")
+	var route_label := main.get_node("Content/TravelPanel/RouteLabel") as Label
+	_expect(route_label.text.contains("Telas"), "travel panel shows the CSV-defined route")
+	var start_travel_button := main.get_node("Content/TravelPanel/StartTravelButton") as Button
+	start_travel_button.emit_signal("pressed")
+	_expect(
+		main.get("_travel_system").get_status()["is_traveling"],
+		"route-planning UI starts the configured trip"
+	)
+	var advance_day_button := main.get_node("Content/TravelPanel/AdvanceTravelDayButton") as Button
+	advance_day_button.emit_signal("pressed")
+	_expect(state.get("world_day") == 6, "travel UI advances the shared campaign by one day")
 
 	main.queue_free()
 	await process_frame

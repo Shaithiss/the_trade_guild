@@ -52,6 +52,13 @@ gehören nicht in diese Dateien.
   referenzierten Tabelle existieren.
 - Die Zahlenwerte der vorhandenen Marktpreise sind vorläufige Platzhalter. Sie werden im
   Prototypmarkt angezeigt und verwendet, sind aber noch nicht als Balancing bestätigt.
+- In `warrens.csv` steuern `route_enabled` und `route_role` die aktiven Routenpunkte. Nur in
+  `warren_connections.csv` explizit eingetragene Kanten sind erlaubt. `bidirectional` erzeugt eine
+  Verbindung in beide Richtungen; `directed` und `overworld` gelten nur von `from_region_id` nach
+  `to_region_id`.
+- `economy_rules.csv` enthält konfigurierbare Reisedauer-/Vorrats-/Ereigniswerte. In `events.csv`
+  ist `probability` ein Auswahlgewicht innerhalb des Ereignispools; die separate
+  `travel_event_chance_percent`-Regel bestimmt, ob pro Reisetag überhaupt ein Ereignis auftritt.
 
 Der Loader bricht den Datenbank-Import mit einer Fehlermeldung ab, wenn Pflichtspalten fehlen,
 Schlüssel doppelt sind, ungültige Zahlen vorkommen oder Referenzen ins Leere zeigen.

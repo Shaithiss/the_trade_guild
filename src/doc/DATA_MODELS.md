@@ -76,6 +76,7 @@ Ein Wagen benötigt einen Magier. Der Magier nimmt nicht am Kampf teil.
 ## RegionDefinition (Gewirr oder Oberweltabschnitt)
 
 - ID und Name
+- Regionstyp (Oberwelt oder Gewirr), Aktivstatus und optionale Routenrolle (Start/Ziel)
 - Durchquerungsdauer
 - Gefahrenstufe
 - Gegnertypen
@@ -85,7 +86,9 @@ Ein Wagen benötigt einen Magier. Der Magier nimmt nicht am Kampf teil.
 - Ressourcen
 - erlaubte Verbindungen zu anderen Knoten
 
-Nur explizit konfigurierte Verbindungen sind gültig.
+Nur explizit konfigurierte Verbindungen sind gültig. Aktive Knoten und Verbindungen kommen aus
+`warrens.csv` und `warren_connections.csv`; deaktivierte Datensätze bleiben als spätere Daten
+erhalten, nehmen aber nicht an der Routenplanung teil.
 
 ## EnemyDefinition / EnemyState
 
@@ -125,3 +128,6 @@ Regeln: eine Fähigkeit je Einheit und Runde; Positionswechsel verbraucht den Zu
 - Bei Gegenständen bezeichnet `value` den Kaufpreis in Gold. Mit `placeholder_fields` markierte
   Zahlen sind vorläufige Prototypwerte und werden im Markt als Platzhalter gekennzeichnet.
   Gegenstände ohne gültigen numerischen Preis können nicht gekauft werden.
+- Die gemeinsame Weltzeit schreitet in Phase 4 manuell in einzelnen Reisetagen fort. Vorratsbedarf,
+  Reiseereignischance und Durchquerungszeiten sind konfigurierbare CSV-Werte; unbestätigte
+  Prototypwerte bleiben mit `placeholder_fields` markiert.
