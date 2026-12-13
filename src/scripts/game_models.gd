@@ -14,6 +14,7 @@ class VehicleDefinition:
 	@export var display_name: String = ""
 	@export var max_guards: int = 0
 	@export var horse_capacity: int = 0
+	@export var trait_ids: Array[String] = []
 	@export var elemental_resistances: Dictionary = {}
 	@export var base_speed: float = 0.0
 	@export var difficult_terrain_speed: float = 0.0
@@ -37,6 +38,7 @@ class HorseDefinition:
 	@export var id: String = ""
 	@export var display_name: String = ""
 	@export var traits: Array[String] = []
+	@export var trait_ids: Array[String] = []
 
 
 class HorseState:
@@ -59,6 +61,7 @@ class CompanionDefinition:
 	@export var likes: Array[String] = []
 	@export var dislikes: Array[String] = []
 	@export var professional_traits: Array[String] = []
+	@export var trait_ids: Array[String] = []
 
 
 class CompanionState:

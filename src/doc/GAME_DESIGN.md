@@ -53,6 +53,9 @@ In der Stadt können Ausrüstung, Wagen und Personal gekauft beziehungsweise ang
 | Heiler | Verletzungen behandeln |
 | Gildenverwaltung | Missionen, Gesellschafter und Zweigstelle verwalten |
 
+Die drei Distrikte des Prototyps sind der Handelsdistrikt, der Söldnerdistrikt und der Wagenbauer.
+Im Handelsdistrikt werden Missionen angenommen und Käufe aus dem Gegenstandskatalog getätigt.
+
 ### Ausgaben
 
 Löhne, Verpflegung, Pferdefutter, Reparaturen, Medizin, Ausrüstung und Abgaben.
@@ -123,6 +126,18 @@ Missionen unterscheiden sich nach Schwierigkeit und Lieferzeitfenster. Auftragge
 
 Jeder Auftrag wird zu 50 % vorausbezahlt. Wird der Wagen zerstört oder gehen alle Waren verloren, muss die Anzahlung zurückgezahlt werden. Bei nicht vollständig erfüllten Lieferungen gibt es abhängig von Verspätung und Warenverlust finanzielle Strafen. Perfekte und termingenaue Ablieferung kann einen Bonus bringen.
 
+Die drei Prototypangebote sind in `data/csv/missions.csv` festgelegt:
+
+- Transport von Weizen: 50 Gold Belohnung, keine Besonderheiten.
+- Transport eines eingefangenen niederen Dämons: 200 Gold Belohnung; der Magier muss
+  „Dämonen Bändigen“ beherrschen. Der Prototyp-Magier besitzt dieses Talent.
+- Beförderung eines menschlichen Gildenmitglieds: 100 Gold Belohnung; ein Fehlschlag verursacht
+  Prestigeverlust. Die Höhe und Berechnung des Prestigeverlusts bleiben offen.
+
+Die 50-%-Anzahlung wird bei Annahme als Einnahme gebucht. Preise der in der Stadt verfügbaren
+Gegenstände stehen in `data/csv/items.csv`; ein ausgefüllter `value`-Wert ist der Kaufpreis in Gold.
+Alle Gegenstandseinträge mit einem Preis können im Handelsdistrikt gekauft werden.
+
 Es gibt:
 - Aufträge mit einem exakten Liefertag,
 - Aufträge mit einem spätesten Liefertag.
@@ -189,6 +204,11 @@ Alle Gesellschafter reisen auf dem Wagen. Für den Kampf können sie den Wagen v
 - Geld: gesamtes Geld der Gilde.
 - Vorräte: werden für Reisen benötigt und täglich verbraucht.
 - Ersatzteile: werden für Reparaturen unterwegs benötigt.
+
+Der Prototyp startet mit 100 Gold, 20 Vorräten und 5 Ersatzteilen. Der Kalender beginnt am
+12. Tag des Frühlings im 923. Jahr von Brands Schlaf. Jede der vier Jahreszeiten dauert 20 Tage;
+ein neues Jahr beginnt im Frühling. Die Startwerte und Kalenderparameter stehen in
+`data/csv/economy_rules.csv`.
 
 ## 11. Technik, Grafik und Sound
 

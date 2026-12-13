@@ -1,0 +1,6 @@
+id;name_de;description;data_status;placeholder_fields
+demon_bending;Dämonen Bändigen;Erforderliches Talent für den Transport eines eingefangenen niederen Dämons;confirmed;NONE
+normal_attack;Normaler Angriff;Beispiel für eine grundlegende Kampffähigkeit;prototype_placeholder;description
+healing;Heilung;Beispiel für eine Heilfähigkeit;prototype_placeholder;description
+position_change;Positionswechsel;Beispiel für einen Positionswechsel im Kampf;prototype_placeholder;description
+magical_shield;Magischer Schild;Der Magier kann einen Schutzschild erzeugen;prototype_placeholder;description

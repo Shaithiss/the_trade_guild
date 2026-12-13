@@ -1,0 +1,10 @@
+key;value;data_status;placeholder_fields
+starting_money;100;confirmed;NONE
+starting_supplies;20;confirmed;NONE
+starting_spare_parts;5;confirmed;NONE
+starting_day;12;confirmed;NONE
+starting_year;923;confirmed;NONE
+starting_season;spring;confirmed;NONE
+days_per_season;20;confirmed;NONE
+seasons_per_year;4;confirmed;NONE
+mission_advance_percent;50;confirmed;NONE

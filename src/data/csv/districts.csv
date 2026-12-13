@@ -1,0 +1,4 @@
+id;name_de;view_key;data_status;placeholder_fields
+district_trade;Handelsdistrikt;trade;confirmed;NONE
+district_mercenary;Söldnerdistrikt;mercenary;confirmed;NONE
+district_wagon_builder;Wagenbauer;wagon_builder;confirmed;NONE

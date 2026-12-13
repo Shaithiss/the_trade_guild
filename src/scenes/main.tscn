@@ -36,20 +36,61 @@ text = "Wagenbauer"
 layout_mode = 2
 text = "Kampagnenzustand wird initialisiert..."
 
-[node name="Content" type="Control" parent="." unique_id=2024817353]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="Content" type="VBoxContainer" parent="." unique_id=2024817353]
+layout_mode = 1
+anchor_left = 0.36
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 16.0
+offset_right = -12.0
+offset_bottom = -16.0
 
 [node name="ContentLabel" type="Label" parent="Content" unique_id=374344542]
-layout_mode = 0
-offset_left = 480.0
-offset_top = 20.0
-offset_right = 732.0
-offset_bottom = 43.0
+layout_mode = 2
 text = "Willkommen bei The Trade Guild"
 horizontal_alignment = 1
+
+[node name="TradePanel" type="VBoxContainer" parent="Content"]
+visible = false
+layout_mode = 2
+
+[node name="MissionsHeader" type="Label" parent="Content/TradePanel"]
+layout_mode = 2
+text = "Missionsangebote"
+
+[node name="MissionsContainer" type="VBoxContainer" parent="Content/TradePanel"]
+layout_mode = 2
+
+[node name="MarketHeader" type="Label" parent="Content/TradePanel"]
+layout_mode = 2
+text = "Gegenstände kaufen"
+
+[node name="MarketItemOption" type="OptionButton" parent="Content/TradePanel"]
+layout_mode = 2
+
+[node name="MarketQuantity" type="SpinBox" parent="Content/TradePanel"]
+layout_mode = 2
+min_value = 1.0
+max_value = 99.0
+step = 1.0
+value = 1.0
+
+[node name="PurchaseButton" type="Button" parent="Content/TradePanel"]
+layout_mode = 2
+text = "Kaufen"
+
+[node name="TradeMessageLabel" type="Label" parent="Content/TradePanel"]
+layout_mode = 2
+
+[node name="LedgerHeader" type="Label" parent="Content/TradePanel"]
+layout_mode = 2
+text = "Geldbewegungen"
+
+[node name="LedgerLabel" type="Label" parent="Content/TradePanel"]
+layout_mode = 2
 
 [connection signal="pressed" from="VBoxContainer/TradeDistrictButton" to="." method="_on_trade_district_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/MercenaryDistrictButton" to="." method="_on_mercenary_district_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/WagonBuilderButton" to="." method="_on_wagon_builder_button_pressed"]
+[connection signal="pressed" from="Content/TradePanel/PurchaseButton" to="." method="_on_purchase_button_pressed"]

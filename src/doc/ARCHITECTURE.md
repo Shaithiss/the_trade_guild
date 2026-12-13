@@ -88,7 +88,16 @@ Für den Prototyp reicht ein diskretes Tagesmodell, solange es die im GDD geford
 
 ## 6. Datengetriebene Inhalte
 
-Missionen, Gewirre, Gegner, Ausrüstung und Charaktervorlagen sollen möglichst als Ressourcen oder strukturierte Datendateien definiert werden. Balancingwerte nicht an vielen Stellen duplizieren. Zur Laufzeit erzeugte Instanzen (z. B. ein konkreter Gesellschafter mit aktueller Panik und Erfahrung) müssen von ihren Vorlagen getrennt sein.
+Statische Prototypinhalte und Balancingwerte liegen in semikolongetrennten UTF-8-CSV-Dateien unter
+`data/csv/`. `scripts/csv_database.gd` lädt die Tabellen zentral, validiert Spalten, Pflichtwerte,
+eindeutige IDs, Zahlenfelder und ID-Referenzen und stellt Kopien der Datensätze für die Systeme
+bereit. Mechanik und Verknüpfungen verwenden stabile IDs; Anzeigenamen bleiben lokalisierbar.
+
+CSV-Dateien enthalten Vorlagen, keine Laufzeitstände. Spielregeln bleiben in GDScript,
+Laufzeitinstanzen (z. B. Gesellschafter mit aktueller Panik und Erfahrung) bleiben getrennt von den
+Vorlagen. Ungeklärte Felder werden explizit mit `PROTOTYPE_PLACEHOLDER` und
+`placeholder_fields` gekennzeichnet; `NONE` kennzeichnet ein absichtlich nicht zutreffendes Feld.
+Die Bearbeitungsregeln für Excel stehen in `data/csv/README.md`.
 
 ## 7. Zufall und Testbarkeit
 

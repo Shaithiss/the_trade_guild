@@ -1,0 +1,2 @@
+id;from_region_id;to_region_id;connection_type;data_status;placeholder_fields
+warren_connection_001;PROTOTYPE_PLACEHOLDER;PROTOTYPE_PLACEHOLDER;PROTOTYPE_PLACEHOLDER;prototype_placeholder;from_region_id|to_region_id|connection_type

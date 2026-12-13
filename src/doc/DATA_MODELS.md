@@ -6,6 +6,7 @@ Die folgenden Modelle sind konzeptionelle Verträge, keine Vorgabe für konkrete
 
 **Definition**
 - eindeutige ID
+- Anzeigename und Missionstyp
 - Auftraggeber
 - Frachtdefinition und Frachtmenge
 - Schwierigkeit
@@ -13,7 +14,8 @@ Die folgenden Modelle sind konzeptionelle Verträge, keine Vorgabe für konkrete
 - Fristtyp: exakter Tag oder spätester Tag
 - Fristwert
 - Gesamtbelohnung
-- Anzahlungssatz (im GDD: 50 %)
+- Anzahlungssatz (im GDD: 50 %, konfiguriert in `economy_rules.csv`)
+- optionale erforderliche Fähigkeit und Fehlschlagfolge
 
 **Laufzeitstatus**
 - Status: angeboten, angenommen, unterwegs, abgeschlossen oder fehlgeschlagen
@@ -21,6 +23,7 @@ Die folgenden Modelle sind konzeptionelle Verträge, keine Vorgabe für konkrete
 - gelieferte und verlorene Fracht
 - bereits bezahlte Anzahlung
 - ausstehende Auszahlung
+- eindeutiger Annahmestatus gegen doppelte Annahme
 
 Validierung: Mission darf nicht doppelt angenommen oder doppelt ausgezahlt werden.
 
@@ -101,13 +104,14 @@ Regeln: eine Fähigkeit je Einheit und Runde; Positionswechsel verbraucht den Zu
 
 ## CampaignState
 
-- gemeinsame Weltzeit / aktueller Tag
+- gemeinsame Weltzeit / aktueller Tag, Jahreszeit und Jahr
 - Geld
 - Vorräte
 - Ersatzteile
 - Gilden-/Zweigstellenfortschritt
 - aktive Missionen
 - Wagen und Gesellschafter
+- Gegenstandsinventar und nachvollziehbares Geldbuch
 
 ## Grundsätze
 
@@ -115,3 +119,9 @@ Regeln: eine Fähigkeit je Einheit und Runde; Positionswechsel verbraucht den Zu
 - IDs müssen stabil und eindeutig sein.
 - Fehlende Daten validieren und verständliche Fehlermeldungen ausgeben.
 - Keine unbelegten Pflichtfelder oder Spielregeln ergänzen.
+- Prototypmissionen, Gegenstände, Distrikte, Charaktervorlagen und Wirtschaftswerte werden zentral
+  über `CsvDatabase` aus `data/csv/*.csv` geladen und auf Spalten, Pflichtwerte, IDs, Zahlen und
+  Referenzen geprüft. IDs sind mechanische Schlüssel; lokalisierte Namen sind Anzeigetexte.
+- Bei Gegenständen bezeichnet `value` den Kaufpreis in Gold. Mit `placeholder_fields` markierte
+  Zahlen sind vorläufige Prototypwerte und werden im Markt als Platzhalter gekennzeichnet.
+  Gegenstände ohne gültigen numerischen Preis können nicht gekauft werden.

@@ -3,35 +3,47 @@ extends RefCounted
 
 const GameModels = preload("res://scripts/game_models.gd")
 
-const PROTOTYPE_PLACEHOLDER_MAX_GUARDS: int = 3
-const PROTOTYPE_PLACEHOLDER_HORSE_CAPACITY: int = 2
-
 var vehicle: Resource
 var crew: Array[Resource] = []
 var horses: Array[Resource] = []
 
 
-static func create_prototype() -> PrototypeRoster:
-	var roster := PrototypeRoster.new()
+static func create_prototype(database: CsvDatabase = null) -> PrototypeRoster:
+	var active_database := database
+	if active_database == null:
+		active_database = CsvDatabase.new()
+		if not active_database.load_all():
+			return null
+	elif not active_database.is_loaded():
+		push_error("Die CSV-Datenbank muss vor dem Roster geladen sein.")
+		return null
 
+	var roster := PrototypeRoster.new()
+	var vehicle_row := active_database.get_by_id("vehicles", "vehicle_001")
+	if vehicle_row.is_empty():
+		return null
 	var vehicle_definition := GameModels.VehicleDefinition.new()
-	vehicle_definition.id = "prototype_wagon"
-	vehicle_definition.display_name = "Prototyp-Wagen"
-	vehicle_definition.max_guards = PROTOTYPE_PLACEHOLDER_MAX_GUARDS
-	vehicle_definition.horse_capacity = PROTOTYPE_PLACEHOLDER_HORSE_CAPACITY
+	vehicle_definition.id = vehicle_row["id"]
+	vehicle_definition.display_name = vehicle_row["name_de"]
+	vehicle_definition.max_guards = int(vehicle_row["max_guards"])
+	vehicle_definition.horse_capacity = int(vehicle_row["horse_capacity"])
+	if str(vehicle_row["base_speed"]).is_valid_float():
+		vehicle_definition.base_speed = float(vehicle_row["base_speed"])
+	if str(vehicle_row["difficult_terrain_speed"]).is_valid_float():
+		vehicle_definition.difficult_terrain_speed = float(vehicle_row["difficult_terrain_speed"])
+	if str(vehicle_row["max_hit_points"]).is_valid_int():
+		vehicle_definition.max_hit_points = int(vehicle_row["max_hit_points"])
+	vehicle_definition.trait_ids = active_database.get_ids(vehicle_row, "trait_ids")
 	roster.vehicle = vehicle_definition
 
-	roster.crew = [
-		_create_companion("prototype_driver", "Lenker 1", GameModels.CompanionRole.DRIVER),
-		_create_companion("prototype_mage", "Magier 1", GameModels.CompanionRole.MAGE),
-		_create_companion("prototype_guard_1", "Wache 1", GameModels.CompanionRole.GUARD),
-		_create_companion("prototype_guard_2", "Wache 2", GameModels.CompanionRole.GUARD),
-		_create_companion("prototype_guard_3", "Wache 3", GameModels.CompanionRole.GUARD)
-	]
-	roster.horses = [
-		_create_horse("prototype_horse_1", "Pferd 1"),
-		_create_horse("prototype_horse_2", "Pferd 2")
-	]
+	for companion_row in active_database.get_confirmed("companions"):
+		var companion := _create_companion(companion_row, active_database)
+		if companion != null:
+			roster.crew.append(companion)
+	for horse_row in active_database.get_all("horses"):
+		var horse := _create_horse(horse_row, active_database)
+		if horse != null:
+			roster.horses.append(horse)
 	return roster
 
 
@@ -105,16 +117,28 @@ static func validate(roster: PrototypeRoster) -> Array[String]:
 	return errors
 
 
-static func _create_companion(id: String, display_name: String, role: int) -> Resource:
+static func _create_companion(row: Dictionary, database: CsvDatabase) -> Resource:
 	var companion := GameModels.CompanionDefinition.new()
-	companion.id = id
-	companion.display_name = display_name
-	companion.role = role
+	companion.id = row["id"]
+	companion.display_name = row["name_de"]
+	match row["role"]:
+		"driver":
+			companion.role = GameModels.CompanionRole.DRIVER
+		"mage":
+			companion.role = GameModels.CompanionRole.MAGE
+		"guard":
+			companion.role = GameModels.CompanionRole.GUARD
+		_:
+			push_error("Unbekannte Gesellschafterrolle: " + str(row["role"]))
+			return null
+	companion.abilities = database.get_ids(row, "ability_ids")
+	companion.trait_ids = database.get_ids(row, "trait_ids")
 	return companion
 
 
-static func _create_horse(id: String, display_name: String) -> Resource:
+static func _create_horse(row: Dictionary, database: CsvDatabase) -> Resource:
 	var horse := GameModels.HorseDefinition.new()
-	horse.id = id
-	horse.display_name = display_name
+	horse.id = row["id"]
+	horse.display_name = row["name_de"]
+	horse.trait_ids = database.get_ids(row, "trait_ids")
 	return horse

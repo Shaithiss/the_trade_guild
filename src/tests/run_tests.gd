@@ -1,12 +1,16 @@
 extends SceneTree
 
 const CampaignStateScript = preload("res://scripts/campaign_state.gd")
+const CsvDatabaseScript = preload("res://scripts/csv_database.gd")
 const GameModels = preload("res://scripts/game_models.gd")
+const MissionSystemScript = preload("res://scripts/mission_system.gd")
+const EconomySystemScript = preload("res://scripts/economy_system.gd")
 const PrototypeRosterScript = preload("res://data/prototype_roster.gd")
 const MainScene = preload("res://scenes/main.tscn")
 
 var _assertions: int = 0
 var _failures: int = 0
+var _csv_database: CsvDatabase
 
 
 func _initialize() -> void:
@@ -14,10 +18,18 @@ func _initialize() -> void:
 
 
 func _run() -> void:
+	_csv_database = CsvDatabaseScript.new()
+	if not _csv_database.load_all():
+		push_error("CSV-Datenbanktests konnten nicht gestartet werden.")
+		quit(1)
+		return
+
+	_test_csv_database()
 	_test_campaign_state_constructor()
 	_test_prototype_defaults()
 	_test_model_contracts()
 	_test_prototype_roster_validation()
+	_test_phase_three_systems()
 	await _test_main_scene()
 
 	if _failures == 0:
@@ -36,12 +48,68 @@ func _test_campaign_state_constructor() -> void:
 	_expect(state.world_day == 5, "constructor stores world day")
 
 
+func _test_csv_database() -> void:
+	_expect(_csv_database.is_loaded(), "all CSV tables load and validate")
+	_expect(_csv_database.get_all("abilities").size() == 5, "ability definitions load")
+	_expect(_csv_database.get_all("companions").size() == 5, "companion definitions load")
+	_expect(_csv_database.get_all("districts").size() == 3, "district definitions load")
+	_expect(_csv_database.get_all("economy_rules").size() == 9, "economy rules load")
+	_expect(_csv_database.get_all("enemies").size() == 3, "GDD enemy examples load")
+	_expect(_csv_database.get_all("events").size() == 4, "GDD event examples load")
+	_expect(_csv_database.get_all("horses").size() == 2, "horse definitions load")
+	_expect(_csv_database.get_all("items").size() == 12, "item definitions load")
+	_expect(_csv_database.get_all("missions").size() == 6, "mission definitions load")
+	_expect(_csv_database.get_all("traits").size() == 7, "trait definitions load")
+	_expect(_csv_database.get_all("vehicles").size() == 1, "vehicle definition loads")
+	_expect(_csv_database.get_all("warrens").size() == 4, "GDD warren examples load")
+	_expect(
+		_csv_database.get_all("warren_connections").size() == 1,
+		"connection placeholder loads"
+	)
+
+	var mage := _csv_database.get_by_id("companions", "prototype_mage")
+	_expect(mage["ability_ids"] == "demon_bending", "companions reference abilities by stable ID")
+	_expect(
+		_csv_database.resolve_ids("abilities", mage["ability_ids"]).size() == 1,
+		"ability references resolve to their definitions"
+	)
+	mage["name_de"] = "Geänderter Anzeigename"
+	var unchanged_mage := _csv_database.get_by_id("companions", "prototype_mage")
+	_expect(
+		unchanged_mage["ability_ids"] == "demon_bending",
+		"localized names do not affect ability references"
+	)
+	_expect(
+		_csv_database.get_display_name(unchanged_mage, "en") == "Magier Heribert",
+		"missing translations fall back to German"
+	)
+	var sword := _csv_database.get_by_id("items", "item_sword")
+	_expect(
+		_csv_database.is_field_placeholder(sword, "value"),
+		"unconfirmed item prices are marked as open placeholders"
+	)
+	var vehicle := _csv_database.get_by_id("vehicles", "vehicle_001")
+	_expect(
+		_csv_database.is_field_placeholder(vehicle, "max_guards")
+			and _csv_database.is_field_placeholder(vehicle, "horse_capacity"),
+		"provisional vehicle capacities are marked as open placeholders"
+	)
+
+
 func _test_prototype_defaults() -> void:
-	var state = CampaignStateScript.create_prototype()
-	_expect(state.money == 0, "prototype starts with placeholder money")
-	_expect(state.supplies == 0, "prototype starts with placeholder supplies")
-	_expect(state.spare_parts == 0, "prototype starts with placeholder spare parts")
-	_expect(state.world_day == 1, "prototype starts on placeholder day one")
+	var state = CampaignStateScript.create_prototype(_csv_database)
+	_expect(state.money == 100, "prototype starts with 100 Gold")
+	_expect(state.supplies == 20, "prototype starts with 20 supplies")
+	_expect(state.spare_parts == 5, "prototype starts with 5 spare parts")
+	_expect(state.world_day == 12, "prototype starts on day 12 of spring")
+	_expect(state.world_year == 923, "prototype starts in year 923")
+	_expect(state.world_season == "spring", "prototype starts in spring")
+	_expect(state.days_per_season == 20, "calendar seasons have 20 days")
+	_expect(state.seasons_per_year == 4, "calendar has four seasons per year")
+	_expect(
+		state.money_ledger.size() == 1 and state.money_ledger[0]["delta"] == 100,
+		"campaign start is recorded in the money ledger"
+	)
 
 
 func _test_model_contracts() -> void:
@@ -108,12 +176,17 @@ func _test_model_contracts() -> void:
 
 
 func _test_prototype_roster_validation() -> void:
-	var roster = PrototypeRosterScript.create_prototype()
+	var roster = PrototypeRosterScript.create_prototype(_csv_database)
 	_expect(PrototypeRosterScript.validate(roster).is_empty(), "prototype roster is valid")
 	_expect(roster.crew.size() == 5, "prototype roster has five companions")
 	_expect(roster.horses.size() == 2, "prototype roster has two horses")
+	var prototype_mage := roster.crew[1] as GameModels.CompanionDefinition
+	_expect(
+		prototype_mage.abilities.has("demon_bending"),
+		"prototype mage loads the demon-bending ability from CSV"
+	)
 
-	var missing_mage = PrototypeRosterScript.create_prototype()
+	var missing_mage = PrototypeRosterScript.create_prototype(_csv_database)
 	for companion_resource in missing_mage.crew:
 		var companion := companion_resource as GameModels.CompanionDefinition
 		if companion.role == GameModels.CompanionRole.MAGE:
@@ -124,7 +197,7 @@ func _test_prototype_roster_validation() -> void:
 		"roster without a mage is rejected"
 	)
 
-	var too_many_guards = PrototypeRosterScript.create_prototype()
+	var too_many_guards = PrototypeRosterScript.create_prototype(_csv_database)
 	var extra_guard := GameModels.CompanionDefinition.new()
 	extra_guard.id = "extra_guard"
 	extra_guard.display_name = "Zusätzliche Wache"
@@ -135,7 +208,7 @@ func _test_prototype_roster_validation() -> void:
 		"roster exceeding guard capacity is rejected"
 	)
 
-	var too_many_horses = PrototypeRosterScript.create_prototype()
+	var too_many_horses = PrototypeRosterScript.create_prototype(_csv_database)
 	var extra_horse := GameModels.HorseDefinition.new()
 	extra_horse.id = "extra_horse"
 	extra_horse.display_name = "Zusätzliches Pferd"
@@ -145,7 +218,7 @@ func _test_prototype_roster_validation() -> void:
 		"roster exceeding horse capacity is rejected"
 	)
 
-	var duplicate_companions = PrototypeRosterScript.create_prototype()
+	var duplicate_companions = PrototypeRosterScript.create_prototype(_csv_database)
 	var first_guard := duplicate_companions.crew[2] as GameModels.CompanionDefinition
 	var second_guard := duplicate_companions.crew[3] as GameModels.CompanionDefinition
 	second_guard.id = first_guard.id
@@ -154,7 +227,7 @@ func _test_prototype_roster_validation() -> void:
 		"roster with duplicate companion IDs is rejected"
 	)
 
-	var invalid_role = PrototypeRosterScript.create_prototype()
+	var invalid_role = PrototypeRosterScript.create_prototype(_csv_database)
 	var guard := invalid_role.crew[2] as GameModels.CompanionDefinition
 	guard.role = 99
 	_expect(
@@ -169,6 +242,60 @@ func _test_prototype_roster_validation() -> void:
 	)
 
 
+func _test_phase_three_systems() -> void:
+	var state = CampaignStateScript.create_prototype(_csv_database)
+	var mission_system = MissionSystemScript.new(_csv_database)
+	var offers: Array[Dictionary] = mission_system.get_offers()
+	_expect(offers.size() == 3, "three phase-three mission offers load from CSV")
+
+	var blocked = mission_system.accept_offer("mission_005", state, [])
+	_expect(not blocked["ok"], "demon mission requires the mage ability")
+	_expect(state.money == 100, "blocked mission acceptance changes no money")
+
+	var first_result = mission_system.accept_offer("mission_001", state, ["demon_bending"])
+	_expect(first_result["ok"], "wheat mission is accepted")
+	_expect(first_result["deposit"] == 25, "wheat mission pays a 50-percent advance")
+	_expect(state.money == 125, "mission advance is credited to campaign money")
+	_expect(state.active_missions.size() == 1, "accepted mission is stored in campaign state")
+
+	var demon_result = mission_system.accept_offer("mission_005", state, ["demon_bending"])
+	_expect(demon_result["ok"], "demon mission is accepted when the mage has the talent")
+	_expect(demon_result["deposit"] == 100, "demon mission pays a 50-percent advance")
+	_expect(state.money == 225, "demon advance is credited to campaign money")
+
+	var duplicate = mission_system.accept_offer("mission_001", state, ["demon_bending"])
+	_expect(not duplicate["ok"], "accepted mission cannot be accepted twice")
+	_expect(state.money == 225, "duplicate acceptance does not change money")
+
+	var economy_system = EconomySystemScript.new(_csv_database)
+	var purchase_result = economy_system.purchase("item_sword", 2, state)
+	_expect(purchase_result["ok"], "catalog item can be purchased")
+	_expect(purchase_result["total_price"] == 20, "purchase uses item CSV value")
+	_expect(state.money == 205, "purchase cost is deducted from campaign money")
+	_expect(state.inventory.get("item_sword", 0) == 2, "purchased item is added to inventory")
+
+	var supplies_result = economy_system.purchase("item_food", 3, state)
+	_expect(supplies_result["ok"], "provisions can be purchased")
+	_expect(state.supplies == 23, "purchased provisions increase campaign supplies")
+
+	var parts_result = economy_system.purchase("item_spare_parts", 2, state)
+	_expect(parts_result["ok"], "spare parts can be purchased")
+	_expect(state.spare_parts == 7, "purchased spare parts increase campaign stock")
+
+	var balance_before_rejected_purchase := state.money
+	var rejected_purchase = economy_system.purchase("item_wheat", 1, state)
+	_expect(not rejected_purchase["ok"], "item without a CSV price cannot be purchased")
+	_expect(state.money == balance_before_rejected_purchase, "rejected purchase changes no money")
+
+	var invalid_quantity = economy_system.purchase("item_sword", 0, state)
+	_expect(not invalid_quantity["ok"], "zero-quantity purchase is rejected")
+
+	var poor_state = CampaignStateScript.new(1, 0, 0, 1)
+	var unaffordable = economy_system.purchase("item_sword", 1, poor_state)
+	_expect(not unaffordable["ok"], "purchase exceeding available money is rejected")
+	_expect(poor_state.money == 1, "unaffordable purchase does not change money")
+
+
 func _test_main_scene() -> void:
 	var main = MainScene.instantiate() as Control
 	root.add_child(main)
@@ -177,8 +304,12 @@ func _test_main_scene() -> void:
 	var status_label := main.get_node("VBoxContainer/CampaignStatusLabel") as Label
 	var content_label := main.get_node("Content/ContentLabel") as Label
 	_expect(
+		(main.get_node("VBoxContainer/TradeDistrictButton") as Button).text == "Handelsdistrikt",
+		"district name is loaded from CSV"
+	)
+	_expect(
 		status_label.text
-			== "Startwerte: Prototyp-Platzhalter\nGeld: 0\nVorräte: 0\nErsatzteile: 0\nWeltzeit: Tag 1",
+			== "Geld: 100 Gold\nVorräte: 20\nErsatzteile: 5\nWeltzeit: 12. Tag des Frühlings, Jahr 923",
 		"ready initializes and displays campaign status"
 	)
 	_expect(
@@ -201,7 +332,7 @@ func _test_main_scene() -> void:
 	main.call("_refresh_campaign_status")
 	_expect(
 		status_label.text
-			== "Startwerte: Prototyp-Platzhalter\nGeld: 120\nVorräte: 8\nErsatzteile: 3\nWeltzeit: Tag 5",
+			== "Geld: 120 Gold\nVorräte: 8\nErsatzteile: 3\nWeltzeit: 5. Tag des Frühlings, Jahr 923",
 		"refresh displays current campaign state"
 	)
 
@@ -210,6 +341,30 @@ func _test_main_scene() -> void:
 	_expect(
 		content_label.text == "Handelsdistrikt",
 		"_on_trade_district_button_pressed opens its view"
+	)
+	var trade_panel := main.get_node("Content/TradePanel") as VBoxContainer
+	_expect(trade_panel.visible, "trade district shows missions and market")
+	var missions_container := main.get_node("Content/TradePanel/MissionsContainer") as VBoxContainer
+	_expect(missions_container.get_child_count() == 6, "trade district displays three mission offers")
+	_expect(
+		(missions_container.get_child(0) as Label).text.contains("Weizen"),
+		"trade district shows readable cargo names"
+	)
+
+	var first_mission_button := missions_container.get_child(1) as Button
+	first_mission_button.emit_signal("pressed")
+	_expect(state.get("money") == 145, "trade district acceptance credits the mission advance")
+	_expect(
+		(missions_container.get_child(1) as Button).disabled,
+		"accepted mission is disabled in the offers list"
+	)
+
+	var purchase_button := main.get_node("Content/TradePanel/PurchaseButton") as Button
+	purchase_button.emit_signal("pressed")
+	_expect(state.get("money") == 135, "trade district purchase spends money")
+	_expect(
+		state.get("inventory").get("item_sword", 0) == 1,
+		"trade district purchase adds the item to inventory"
 	)
 
 	var mercenary_button := main.get_node("VBoxContainer/MercenaryDistrictButton") as Button
@@ -225,9 +380,18 @@ func _test_main_scene() -> void:
 		content_label.text.contains("Wagen: Prototyp-Wagen"),
 		"_on_wagon_builder_button_pressed shows the prototype"
 	)
-	_expect(content_label.text.contains("Wagenlenker: Lenker 1"), "wagon view shows its driver")
-	_expect(content_label.text.contains("Magier: Magier 1"), "wagon view shows its mage")
-	_expect(content_label.text.contains("Wache: Wache 3"), "wagon view shows all prototype guards")
+	_expect(
+		content_label.text.contains("Wagenlenker: Wagen Lenker Harald"),
+		"wagon view shows its CSV-defined driver"
+	)
+	_expect(
+		content_label.text.contains("Magier: Magier Heribert"),
+		"wagon view shows its CSV-defined mage"
+	)
+	_expect(
+		content_label.text.contains("Wache: Wache Fritz"),
+		"wagon view shows CSV-defined prototype guards"
+	)
 	_expect(content_label.text.contains("Pferd 2"), "wagon view shows both horses")
 
 	var errors: Array[String] = ["Testfehler"]

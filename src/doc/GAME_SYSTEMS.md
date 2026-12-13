@@ -8,15 +8,27 @@ Verwaltet Entwicklungsstufe, wöchentliche Gildenanweisungen, Abgaben, bevorzugt
 
 ## Stadt und Distrikte
 
-Die Stadt ist ein Hub für Einkauf, Rekrutierung, Erholung und Verwaltung. Der Prototyp soll drei Distrikte enthalten. Welche drei Distrikte zuerst umgesetzt werden, ist eine Produktentscheidung und im GDD nicht festgelegt. Die vollständige Distriktliste steht in `GAME_DESIGN.md`.
+Die Stadt ist ein Hub für Einkauf, Rekrutierung, Erholung und Verwaltung. Die drei Prototypdistrikte
+sind Handelsdistrikt, Söldnerdistrikt und Wagenbauer. Missionen werden im Handelsdistrikt angezeigt
+und angenommen; dort sind auch Käufe aus dem bepreisten Gegenstandskatalog möglich.
 
 ## Wirtschaft
 
 Bucht Einnahmen und Ausgaben nachvollziehbar. Ausgaben: Löhne, Nahrung, Pferdefutter, Reparaturen, Medizin, Ausrüstung und Abgaben. Einnahmen: Missionen, Kredite und Verkauf. Kredite sind im GDD genannt, aber Konditionen und Rückzahlung sind offen.
 
+Im Phase-3-Prototyp sind Missionanzahlungen und Gegenstandskäufe die implementierten Buchungen.
+Jede Mission zahlt bei Annahme 50 % ihrer Gesamtbelohnung aus. Käufe verwenden den Goldwert in
+`data/csv/items.csv`; alle Einträge mit einem Preis sind kaufbar. Geldbuchungen werden im
+Kampagnenzustand protokolliert. Weitere Einnahmen und laufende Ausgaben werden erst ergänzt, wenn
+ihre Regeln festgelegt sind.
+
 ## Missionen
 
 Eine Mission enthält Auftraggeber, Fracht, Schwierigkeit, Start-/Zielbezug, Lieferzeitregel, Anzahlung und Belohnung. 50 % werden im Voraus bezahlt. Abschluss und Fehlschlag müssen die Geldbuchungen konsistent ausführen. Exakte Fristformel und Warenverlust-Berechnung siehe `OPEN_QUESTIONS.md`.
+
+Die drei aktiven Angebote, ihre Belohnungen und ihre Fracht sind in `data/csv/missions.csv`
+festgelegt. Das Dämonenangebot erfordert das Talent `demon_bending`. Fristen, Frachtmengen und
+Zielregionen bleiben bis zu den entsprechenden späteren Phasen offen.
 
 ## Wagen und Pferde
 

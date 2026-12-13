@@ -33,6 +33,7 @@ Die Umsetzung erfolgt in kleinen, testbaren Inkrementen. Reihenfolge priorisiert
 - Missionen anzeigen und annehmen.
 - 50-%-Anzahlung buchen.
 - Einfache Einnahmen/Ausgaben und Belohnungsinvestition implementieren.
+- Prototypangebote, Distrikte, Kaufpreise und Kampagnenstartwerte aus `data/csv/` laden.
 
 **Abnahme:** Spieler kann eine Mission annehmen und die Geldbewegungen nachvollziehen.
 

@@ -1,0 +1,6 @@
+id;name_de;role;ability_ids;trait_ids;data_status;placeholder_fields
+prototype_driver;Wagen Lenker Harald;driver;PROTOTYPE_PLACEHOLDER;PROTOTYPE_PLACEHOLDER;confirmed;ability_ids|trait_ids
+prototype_mage;Magier Heribert;mage;demon_bending;PROTOTYPE_PLACEHOLDER;confirmed;trait_ids
+prototype_guard_1;Wache Heinz;guard;PROTOTYPE_PLACEHOLDER;PROTOTYPE_PLACEHOLDER;confirmed;ability_ids|trait_ids
+prototype_guard_2;Wache Hans;guard;PROTOTYPE_PLACEHOLDER;PROTOTYPE_PLACEHOLDER;confirmed;ability_ids|trait_ids
+prototype_guard_3;Wache Fritz;guard;PROTOTYPE_PLACEHOLDER;PROTOTYPE_PLACEHOLDER;confirmed;ability_ids|trait_ids
