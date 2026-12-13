@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://tnh50g7vo1ky"]
+
+[ext_resource type="Script" uid="uid://gormx74ism2g" path="res://scripts/main.gd" id="1_o5qli"]
+
+[node name="Main" type="Control" unique_id=1585381226]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_o5qli")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1019829842]
+layout_mode = 0
+offset_right = 360.0
+offset_bottom = 280.0
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=1898716849]
+layout_mode = 2
+text = "The Trade Guild"
+
+[node name="TradeDistrictButton" type="Button" parent="VBoxContainer" unique_id=188495512]
+layout_mode = 2
+text = "Handelsdistrikt"
+
+[node name="MercenaryDistrictButton" type="Button" parent="VBoxContainer" unique_id=788974961]
+layout_mode = 2
+text = "Söldnerdistrikt"
+
+[node name="WagonBuilderButton" type="Button" parent="VBoxContainer" unique_id=732384168]
+layout_mode = 2
+text = "Wagenbauer"
+
+[node name="CampaignStatusLabel" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+text = "Kampagnenzustand wird initialisiert..."
+
+[node name="Content" type="Control" parent="." unique_id=2024817353]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ContentLabel" type="Label" parent="Content" unique_id=374344542]
+layout_mode = 0
+offset_left = 480.0
+offset_top = 20.0
+offset_right = 732.0
+offset_bottom = 43.0
+text = "Willkommen bei The Trade Guild"
+horizontal_alignment = 1
+
+[connection signal="pressed" from="VBoxContainer/TradeDistrictButton" to="." method="_on_trade_district_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/MercenaryDistrictButton" to="." method="_on_mercenary_district_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/WagonBuilderButton" to="." method="_on_wagon_builder_button_pressed"]
