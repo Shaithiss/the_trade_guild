@@ -53,6 +53,13 @@ Bei jeder Aufgabe:
 6. Aktualisiere passende Dokumentation.
 7. Fasse geänderte Dateien, Verhalten, Tests und offene Punkte zusammen.
 
+## Tests und Codeabdeckung
+
+- Lege automatisierte Godot-Tests unter `tests/` ab und verwende vorhandene Testwerkzeuge. Füge keine externen Plugins ohne Zustimmung hinzu.
+- Schreibe für jede neue oder geänderte Produktionsfunktion mindestens einen fokussierten Test; prüfe zusätzlich relevante Signal- und Szenenverbindungen.
+- Halte die gemessene Zeilenabdeckung des produktiven GDScripts bei mindestens 70 %. Tests und generierte Dateien unter `.godot/` zählen nicht zum Produktivcode; schliesse keine Produktionsdateien aus, um den Wert zu erhöhen.
+- Führe die Tests mit `godot --headless --path src --script res://tests/run_tests.gd` vom Repository-Stamm aus. Falls Godot oder ein Coverage-Werkzeug nicht verfügbar ist, melde die fehlende Validierung ausdrücklich und behaupte nicht, die Abdeckung sei erreicht.
+
 ## Prototyp-Priorität
 
 Der Prototyp umfasst:

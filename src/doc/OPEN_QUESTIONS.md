@@ -32,6 +32,7 @@ Diese Punkte sind im Game Design Document ausdrücklich offen oder für eine ein
 23. **Gildenanweisungen:** Welche konkreten wöchentlichen Effekte und Abgabenwerte gelten?
 24. **Kredite:** Welche Zinsen, Rückzahlungsfristen und Folgen bei Nichtzahlung gelten?
 25. **Kampagnenstart:** Mit wie viel Geld, Vorräten und Ersatzteilen sowie an welchem Welt-Tag beginnt eine neue Kampagne? Phase 1 verwendet vorläufig zentral definierte `PROTOTYPE_PLACEHOLDER`-Werte (0 Geld, 0 Vorräte, 0 Ersatzteile, Tag 1); diese sind keine kanonischen Startwerte und müssen vor der Wirtschaftssimulation festgelegt werden.
+26. **Wagenkapazitäten:** Wie viele Wachen und Pferde kann der Prototyp-Wagen tatsächlich aufnehmen? Die Besatzungsübersicht verwendet vorläufig `PROTOTYPE_PLACEHOLDER`-Kapazitäten von drei Wachen und zwei Pferden; sie sind keine kanonischen Fahrzeugwerte.
 
 ## Umgang mit offenen Punkten
 
