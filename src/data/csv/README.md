@@ -52,6 +52,13 @@ gehören nicht in diese Dateien.
   referenzierten Tabelle existieren.
 - Die Zahlenwerte der vorhandenen Marktpreise sind vorläufige Platzhalter. Sie werden im
   Prototypmarkt angezeigt und verwendet, sind aber noch nicht als Balancing bestätigt.
+- `NONE` im Preisfeld bedeutet, dass ein Datensatz nicht kaufbar ist, etwa ein Passagierauftrag.
+- Provisorische Werte können bereits konkrete Zahlen oder Texte enthalten. Ihre betroffenen
+  Spalten müssen trotzdem in `placeholder_fields` stehen.
+- Ein angebotener Prototypauftrag darf `data_status=prototype_placeholder` haben, solange alle
+  für Annahme und Auszahlung benötigten Felder konkrete Werte enthalten.
+- Lore-Namen und kurze Eigenschaften in den Warren-Datensätzen orientieren sich an den Romanen;
+  Reisezeit, Gefahrenstufe und andere Balancingzahlen sind keine kanonischen Fakten.
 - In `warrens.csv` steuern `route_enabled` und `route_role` die aktiven Routenpunkte. Nur in
   `warren_connections.csv` explizit eingetragene Kanten sind erlaubt. `bidirectional` erzeugt eine
   Verbindung in beide Richtungen; `directed` und `overworld` gelten nur von `from_region_id` nach

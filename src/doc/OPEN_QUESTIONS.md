@@ -35,6 +35,17 @@ Diese Punkte sind im Game Design Document ausdrücklich offen oder für eine ein
 - Die Reiseannahmen sind technische Prototypwerte, keine bestätigten Balancingregeln. Sie können
   in `data/csv/economy_rules.csv`, `warrens.csv` und `events.csv` geändert werden.
 
+## Für die CSV-Vervollständigung festgelegt
+
+- Die 13 CSV-Dateien dürfen belegbare Inhalte aus allen zehn Bänden des *Malazan Book of the
+  Fallen* verwenden; Handlungsspoiler sind erlaubt.
+- Spielwerte, die sich nicht aus den Romanen ableiten lassen, werden als vorläufige
+  Prototypwerte geführt und in `placeholder_fields` markiert. Bestehende bestätigte
+  Spielmechaniken und die Zahl der aktiven Prototypangebote bleiben unverändert.
+- `deadline_day` in den Missionsvorlagen wird vorläufig als Reisetage ab Missionsannahme
+  interpretiert; eine endgültige Fristberechnung ist noch nicht implementiert.
+- Ein Passagier ohne Kaufpreis erhält `NONE` im Preisfeld und ist dadurch nicht im Markt kaufbar.
+
 ## Im GDD ausdrücklich als offen markiert
 
 1. **Niederlage und Tod:** Was passiert, wenn Gesellschafter sterben?
@@ -43,7 +54,9 @@ Diese Punkte sind im Game Design Document ausdrücklich offen oder für eine ein
 4. **Vorräte:** Wie lange kann eine Gruppe ohne Nachschub reisen?
 5. **Pferde:** Wie funktionieren Ausdauer, Verletzung und Tod?
 6. **Wagengewicht:** Wie beeinflusst Ladung Geschwindigkeit und Verbrauch?
-7. **Gegnerverhalten:** Wie unterscheiden sich Gegner taktisch?
+7. **Gegnerverhalten:** Wie unterscheiden sich Gegner taktisch? Die CSVs enthalten vorläufig
+   Eleint, Wegelagerer und T'lan Imass mit prototypischen Fähigkeiten und Lebenspunkten; konkrete
+   Kampfregeln bleiben offen.
 8. **Ereignisse:** Welche Ereignisse gibt es ausserhalb von Kämpfen?
 9. **Schwierigkeitskurve:** Wie steigt die Herausforderung?
 10. **Speichern und Laden:** Wann kann der Spieler speichern?
@@ -51,7 +64,8 @@ Diese Punkte sind im Game Design Document ausdrücklich offen oder für eine ein
 
 ## Zusätzliche Präzisierungen für die Implementierung
 
-14. **Gegner:** Welche drei Gegnertypen sind im Prototyp enthalten und welche Werte/Fähigkeiten haben sie?
+14. **Gegner:** Die Prototypdatensätze verwenden Eleint, Wegelagerer und T'lan Imass. Ihre Werte
+    und Fähigkeiten in `enemies.csv` sind vorläufig und müssen noch im Kampfsystem abgestimmt werden.
 16. **Fristformel:** Wie genau wird die Tabelle auf Seite 10 angewendet? Bedeutet „±1 Tag“ eine Abweichung von einem Tag vor oder nach dem Termin? Wie wird eine frühere Ankunft bei exakter Frist bewertet?
 17. **Warenverlust:** Wie wird Teilverlust in die Auszahlung eingerechnet und wie wird der zurückzulassende Anteil bei Flucht bestimmt?
 18. **Wagen-Schwellen:** Was gilt bei weniger als 20 % Wagen-LP? Sind die angegebenen Schwellen kumulativ oder jeweils eigenständige Bereiche?
@@ -60,10 +74,10 @@ Diese Punkte sind im Game Design Document ausdrücklich offen oder für eine ein
 21. **Erfahrung:** Wie viel Erfahrung wird pro Missionstag vergeben und wie funktionieren Levelkurve/Spezialisierungen?
 23. **Gildenanweisungen:** Welche konkreten wöchentlichen Effekte und Abgabenwerte gelten?
 24. **Kredite:** Welche Zinsen, Rückzahlungsfristen und Folgen bei Nichtzahlung gelten?
-26. **Wagenkapazitäten:** Wie viele Wachen und Pferde kann der Prototyp-Wagen tatsächlich aufnehmen? Die Besatzungsübersicht verwendet vorläufig `PROTOTYPE_PLACEHOLDER`-Kapazitäten von drei Wachen und zwei Pferden; sie sind keine kanonischen Fahrzeugwerte.
-28. **Beförderungsmissionen:** Wie wird Prestige gemessen und wie hoch ist der Prestigeverlust bei einem Fehlschlag?
-29. **Missionstermine und Routen:** Welche Liefermengen, Fristen und Zielregionen erhalten die drei Phase-3-Prototypmissionen? Diese Angaben werden für Reise und Lieferung benötigt und sind bis zu den entsprechenden Phasen zurückgestellt.
-30. **Reiseereignisse:** Welche konkreten Auswirkungen und Spielerentscheidungen haben Hindernisse, Wagenereignisse und Händler? Die Phase-4-Auswahl pausiert derzeit nur und die Effekte bleiben Platzhalter.
+26. **Wagenkapazitäten:** Wie viele Wachen und Pferde kann der Prototyp-Wagen tatsächlich aufnehmen? In `vehicles.csv` stehen vorläufig drei Wachen und zwei Pferde; diese sind keine kanonischen Fahrzeugwerte.
+28. **Beförderungsmissionen:** Wie wird Prestige gemessen? `missions.csv` verwendet vorläufig zehn Prestigeverlust bei Fehlschlag; ein Prestigesystem ist nicht implementiert.
+29. **Missionstermine und Routen:** Die Prototypmissionen haben vorläufige Liefermengen, Fristen und Zielregionen in `missions.csv`. `deadline_day` zählt derzeit Reisetage ab Annahme; die endgültige Berechnung ist offen.
+30. **Reiseereignisse:** Welche konkreten Auswirkungen und Spielerentscheidungen haben Hindernisse, Wagenereignisse und Händler? Die Beschreibungen in `events.csv` sind vorläufig; das Reisesystem pausiert derzeit nur und führt die Effekte nicht aus.
 
 ## Umgang mit offenen Punkten
 

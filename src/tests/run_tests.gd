@@ -53,7 +53,7 @@ func _test_campaign_state_constructor() -> void:
 
 func _test_csv_database() -> void:
 	_expect(_csv_database.is_loaded(), "all CSV tables load and validate")
-	_expect(_csv_database.get_all("abilities").size() == 5, "ability definitions load")
+	_expect(_csv_database.get_all("abilities").size() == 7, "ability definitions load")
 	_expect(_csv_database.get_all("companions").size() == 5, "companion definitions load")
 	_expect(_csv_database.get_all("districts").size() == 3, "district definitions load")
 	_expect(_csv_database.get_all("economy_rules").size() == 12, "economy rules load")
@@ -62,7 +62,7 @@ func _test_csv_database() -> void:
 	_expect(_csv_database.get_all("horses").size() == 2, "horse definitions load")
 	_expect(_csv_database.get_all("items").size() == 12, "item definitions load")
 	_expect(_csv_database.get_all("missions").size() == 6, "mission definitions load")
-	_expect(_csv_database.get_all("traits").size() == 7, "trait definitions load")
+	_expect(_csv_database.get_all("traits").size() == 9, "trait definitions load")
 	_expect(_csv_database.get_all("vehicles").size() == 1, "vehicle definition loads")
 	_expect(_csv_database.get_all("warrens").size() == 8, "prototype and inactive region definitions load")
 	_expect(
@@ -96,6 +96,12 @@ func _test_csv_database() -> void:
 		_csv_database.is_field_placeholder(vehicle, "max_guards")
 			and _csv_database.is_field_placeholder(vehicle, "horse_capacity"),
 		"provisional vehicle capacities are marked as open placeholders"
+	)
+	var mission := _csv_database.get_by_id("missions", "mission_001")
+	_expect(
+		mission["data_status"] == "prototype_placeholder"
+			and _csv_database.is_field_placeholder(mission, "deadline_day"),
+		"provisional mission data is explicitly marked"
 	)
 
 
@@ -286,8 +292,8 @@ func _test_phase_three_systems() -> void:
 	_expect(state.spare_parts == 7, "purchased spare parts increase campaign stock")
 
 	var balance_before_rejected_purchase := state.money
-	var rejected_purchase = economy_system.purchase("item_wheat", 1, state)
-	_expect(not rejected_purchase["ok"], "item without a CSV price cannot be purchased")
+	var rejected_purchase = economy_system.purchase("item_guild_member_human", 1, state)
+	_expect(not rejected_purchase["ok"], "passenger without a purchase price cannot be purchased")
 	_expect(state.money == balance_before_rejected_purchase, "rejected purchase changes no money")
 
 	var invalid_quantity = economy_system.purchase("item_sword", 0, state)

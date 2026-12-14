@@ -134,6 +134,9 @@ Die drei Prototypangebote sind in `data/csv/missions.csv` festgelegt:
 - Beförderung eines menschlichen Gildenmitglieds: 100 Gold Belohnung; ein Fehlschlag verursacht
   Prestigeverlust. Die Höhe und Berechnung des Prestigeverlusts bleiben offen.
 
+Die Liefermengen, Routenendpunkte, Fristen und der vorläufige Prestigeverlust stehen ebenfalls in
+der CSV. Diese Werte sind Prototypannahmen, keine aus den Romanen abgeleiteten Fakten.
+
 Die 50-%-Anzahlung wird bei Annahme als Einnahme gebucht. Preise der in der Stadt verfügbaren
 Gegenstände stehen in `data/csv/items.csv`; ein ausgefüllter `value`-Wert ist der Kaufpreis in Gold.
 Alle Gegenstandseinträge mit einem Preis können im Handelsdistrikt gekauft werden.
@@ -165,7 +168,7 @@ Die Routenplanung ähnelt einem verzweigten Pfadplan wie in Slay the Spire. Gewi
 
 Jedes Gewirr besitzt eigene Durchquerungsdauer, Gefahrenstufe, Gegnertypen, magische Anforderungen, besondere Eigenschaften, Vorteile und Ressourcen. Beispiele im GDD:
 - Starvald Demelain: Drachen.
-- Telas T’lan Imass: im GDD als Beispiel für ein Gewirr genannt.
+- Tellann: Elder Warren des Feuers, mit den T'lan Imass verbunden.
 - Hoods Weg: Zombies/Untote.
 - Denul: Heilungsmöglichkeit.
 - Andere Gewirre können Vorräte auffüllen oder besondere Händler bieten.
@@ -187,6 +190,9 @@ manuell tageweise; ein Echtzeitmodus ist nicht festgelegt.
 ## 9. Kampf
 
 Kämpfe sind rundenbasiert und an Darkest Dungeon orientiert. Jeder Gesellschafter und Gegner kann pro Runde genau eine Fähigkeit einsetzen. Beispiele sind normaler Angriff, Heilung, Positionswechsel oder Spezialfähigkeit. Der Kampf ist gewonnen, wenn keine Gegner mehr leben.
+
+Die drei prototypischen Gegner sind ein Eleint, ein Wegelagerer und ein T'lan Imass. Ihre
+Lebenspunkte und Fähigkeiten in `data/csv/enemies.csv` sind vorläufige Spielwerte.
 
 Flucht ist möglich, dabei muss ein Teil der Waren zurückgelassen werden. Pferde mit entsprechenden Eigenschaften können im Kampf beissen oder treten.
 

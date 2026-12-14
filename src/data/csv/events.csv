@@ -1,5 +1,5 @@
 id;name_de;event_type;enemy_id;probability;effect;data_status;placeholder_fields
-event_ambush;Hinterhalt;combat;NONE;25;PROTOTYPE_PLACEHOLDER;prototype_placeholder;probability|effect
-event_obstacle;Hindernis;obstacle;NONE;25;PROTOTYPE_PLACEHOLDER;prototype_placeholder;probability|effect
-event_wagon_incident;Wagenereignis;vehicle;NONE;25;PROTOTYPE_PLACEHOLDER;prototype_placeholder;probability|effect
-event_illegal_merchant;Illegaler Händler;merchant;NONE;25;PROTOTYPE_PLACEHOLDER;prototype_placeholder;probability|effect
+event_ambush;Hinterhalt;combat;enemy_bandit;25;Vorläufig: Die Reise pausiert und ein Kampf mit Wegelagerern beginnt.;prototype_placeholder;probability|effect
+event_obstacle;Hindernis;obstacle;NONE;25;Vorläufig: Die Route wird angehalten, bis der Spieler das Hindernis behandelt.;prototype_placeholder;probability|effect
+event_wagon_incident;Wagenereignis;vehicle;NONE;25;Vorläufig: Der Wagen wird beschädigt und muss geprüft oder repariert werden.;prototype_placeholder;probability|effect
+event_illegal_merchant;Illegaler Händler;merchant;NONE;25;Vorläufig: Der Händler bietet einen Frachtverkauf an, der den Auftraggeber verärgern kann.;prototype_placeholder;probability|effect

@@ -78,6 +78,9 @@ func _load_items() -> Array[Dictionary]:
 	var items: Array[Dictionary] = []
 	for row in rows:
 		var price_text: String = row.get("value", "")
+		if price_text == CsvDatabase.NONE:
+			items.append(row)
+			continue
 		if not _database.is_field_placeholder(row, "value") and not price_text.is_empty() and (
 			not price_text.is_valid_int() or int(price_text) < 0
 		):

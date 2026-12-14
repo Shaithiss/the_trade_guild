@@ -1,13 +1,13 @@
 id;name_de;category;value;trait_ids;data_status;placeholder_fields
-item_sword;Schwert;weapon;10;PROTOTYPE_PLACEHOLDER;prototype_placeholder;value|trait_ids
-item_bow;Bogen;weapon;8;PROTOTYPE_PLACEHOLDER;prototype_placeholder;value|trait_ids
-item_armor;Lederrüstung;armor;5;PROTOTYPE_PLACEHOLDER;prototype_placeholder;value|trait_ids
-item_food;Verpflegung;consumable;2;PROTOTYPE_PLACEHOLDER;prototype_placeholder;value|trait_ids
-item_medicine;Medizin;consumable;3;PROTOTYPE_PLACEHOLDER;prototype_placeholder;value|trait_ids
-item_spare_parts;Ersatzteile;resource;4;PROTOTYPE_PLACEHOLDER;prototype_placeholder;value|trait_ids
-item_grain;Getreide;cargo;6;PROTOTYPE_PLACEHOLDER;prototype_placeholder;value|trait_ids
-item_demon_prison;Dämonengefängnis;cargo;10;PROTOTYPE_PLACEHOLDER;prototype_placeholder;value|trait_ids
-item_weapon_generic;Waffenlieferung;cargo;7;PROTOTYPE_PLACEHOLDER;prototype_placeholder;value|trait_ids
-item_wheat;Weizen;cargo;PROTOTYPE_PLACEHOLDER;PROTOTYPE_PLACEHOLDER;confirmed;value|trait_ids
-item_captured_lesser_demon;Eingefangener niederer Dämon;cargo;PROTOTYPE_PLACEHOLDER;PROTOTYPE_PLACEHOLDER;confirmed;value|trait_ids
-item_guild_member_human;Gildenmitglied (Mensch);passenger;PROTOTYPE_PLACEHOLDER;PROTOTYPE_PLACEHOLDER;confirmed;value|trait_ids
+item_sword;Schwert;weapon;10;NONE;prototype_placeholder;value
+item_bow;Bogen;weapon;8;NONE;prototype_placeholder;value
+item_armor;Lederrüstung;armor;5;NONE;prototype_placeholder;value
+item_food;Verpflegung;consumable;2;NONE;prototype_placeholder;value
+item_medicine;Medizin;consumable;3;NONE;prototype_placeholder;value
+item_spare_parts;Ersatzteile;resource;4;NONE;prototype_placeholder;value
+item_grain;Getreide;cargo;6;NONE;prototype_placeholder;value
+item_demon_prison;Dämonengefängnis;cargo;10;NONE;prototype_placeholder;value
+item_weapon_generic;Waffenlieferung;cargo;7;NONE;prototype_placeholder;value
+item_wheat;Weizen;cargo;6;NONE;prototype_placeholder;value
+item_captured_lesser_demon;Eingefangener niederer Dämon;cargo;80;NONE;prototype_placeholder;value
+item_guild_member_human;Gildenmitglied (Mensch);passenger;NONE;NONE;confirmed;NONE

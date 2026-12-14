@@ -1,9 +1,8 @@
 id;name_de;region_type;route_role;route_enabled;traversal_days;danger_level;enemy_ids;ability_ids;special_properties;advantages;resources;data_status;placeholder_fields
 surface_start;Oberwelt (Start);surface;start;true;0;0;NONE;NONE;NONE;NONE;NONE;confirmed;NONE
-warren_telas;Telas;warren;NONE;true;2;PROTOTYPE_PLACEHOLDER;NONE;NONE;NONE;NONE;NONE;prototype_placeholder;traversal_days|danger_level
-warren_imperial;Imperial Warren;warren;NONE;true;2;PROTOTYPE_PLACEHOLDER;NONE;NONE;NONE;NONE;NONE;prototype_placeholder;traversal_days|danger_level
+warren_telas;Telas;warren;NONE;true;2;4;NONE;NONE;Menschen zugänglicher Pfad des Feuers, der als Kind von Tellann beschrieben wird.;Feueraspekt;NONE;prototype_placeholder;traversal_days|danger_level
+warren_imperial;Imperial Warren;warren;NONE;true;2;2;NONE;NONE;Verwüstete Einöde mit Spuren uralter Geschichte.;Dient dem Malazanischen Reich als schnelle, geheime Reiseroute.;NONE;prototype_placeholder;traversal_days|danger_level
 surface_goal;Oberwelt (Ziel);surface;destination;true;0;0;NONE;NONE;NONE;NONE;NONE;confirmed;NONE
-warren_001;Starvald Demelain;warren;NONE;false;PROTOTYPE_PLACEHOLDER;PROTOTYPE_PLACEHOLDER;enemy_dragon;PROTOTYPE_PLACEHOLDER;PROTOTYPE_PLACEHOLDER;PROTOTYPE_PLACEHOLDER;PROTOTYPE_PLACEHOLDER;prototype_placeholder;traversal_days|danger_level|ability_ids|special_properties|advantages|resources
-warren_hoods_way;Hoods Weg;warren;NONE;false;PROTOTYPE_PLACEHOLDER;PROTOTYPE_PLACEHOLDER;enemy_undead;PROTOTYPE_PLACEHOLDER;PROTOTYPE_PLACEHOLDER;PROTOTYPE_PLACEHOLDER;PROTOTYPE_PLACEHOLDER;prototype_placeholder;traversal_days|danger_level|ability_ids|special_properties|advantages|resources
-warren_denum;Denul;warren;NONE;false;PROTOTYPE_PLACEHOLDER;PROTOTYPE_PLACEHOLDER;PROTOTYPE_PLACEHOLDER;PROTOTYPE_PLACEHOLDER;PROTOTYPE_PLACEHOLDER;Heilungsmöglichkeit;PROTOTYPE_PLACEHOLDER;prototype_placeholder;traversal_days|danger_level|enemy_ids|ability_ids|special_properties|resources
-warren_telas_tlan_imass;Telas T’lan Imass;warren;NONE;false;PROTOTYPE_PLACEHOLDER;PROTOTYPE_PLACEHOLDER;PROTOTYPE_PLACEHOLDER;PROTOTYPE_PLACEHOLDER;PROTOTYPE_PLACEHOLDER;PROTOTYPE_PLACEHOLDER;PROTOTYPE_PLACEHOLDER;prototype_placeholder;traversal_days|danger_level|enemy_ids|ability_ids|special_properties|advantages|resources
+warren_001;Starvald Demelain;warren;NONE;false;3;5;enemy_dragon;NONE;Elder Warren, auch Erste Warren genannt und mit Eleint sowie Chaos verbunden.;Die Gefahr ist als Prototypwert sehr hoch angesetzt.;NONE;prototype_placeholder;traversal_days|danger_level|advantages
+warren_hoods_way;Hoods Weg;warren;NONE;false;2;4;enemy_undead;NONE;Menschlicher Warren des Todes, mit Hood verbunden.;NONE;NONE;prototype_placeholder;traversal_days|danger_level
+warren_denum;Denul;warren;NONE;false;3;2;NONE;NONE;Menschlicher Pfad der Heilung.;Heilungsmöglichkeit;NONE;prototype_placeholder;traversal_days|danger_level

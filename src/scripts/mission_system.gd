@@ -72,7 +72,6 @@ func _load_offers() -> Array[Dictionary]:
 		if (
 			mission_id.is_empty()
 			or ids.has(mission_id)
-			or row.get("data_status", "") != "confirmed"
 			or row.get("name_de", "").is_empty()
 			or _database.is_field_placeholder(row, "name_de")
 			or _database.is_field_placeholder(row, "cargo_item_id")

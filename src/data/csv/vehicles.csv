@@ -1,2 +1,2 @@
 id;name_de;max_guards;horse_capacity;base_speed;difficult_terrain_speed;max_hit_points;trait_ids;data_status;placeholder_fields
-vehicle_001;Prototyp-Wagen;3;2;PROTOTYPE_PLACEHOLDER;PROTOTYPE_PLACEHOLDER;PROTOTYPE_PLACEHOLDER;NONE;prototype_placeholder;max_guards|horse_capacity|base_speed|difficult_terrain_speed|max_hit_points
+vehicle_001;Prototyp-Wagen;3;2;3.0;1.5;100;NONE;prototype_placeholder;max_guards|horse_capacity|base_speed|difficult_terrain_speed|max_hit_points

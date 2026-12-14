@@ -1,6 +1,8 @@
 id;name_de;description;data_status;placeholder_fields
 demon_bending;Dämonen Bändigen;Erforderliches Talent für den Transport eines eingefangenen niederen Dämons;confirmed;NONE
-normal_attack;Normaler Angriff;Beispiel für eine grundlegende Kampffähigkeit;prototype_placeholder;description
-healing;Heilung;Beispiel für eine Heilfähigkeit;prototype_placeholder;description
-position_change;Positionswechsel;Beispiel für einen Positionswechsel im Kampf;prototype_placeholder;description
-magical_shield;Magischer Schild;Der Magier kann einen Schutzschild erzeugen;prototype_placeholder;description
+normal_attack;Normaler Angriff;Ein einfacher Angriff gegen einen erreichbaren Gegner.;prototype_placeholder;description
+healing;Heilung;Stellt einem Verbündeten im Kampf Lebenspunkte wieder her.;prototype_placeholder;description
+position_change;Positionswechsel;Verlegt eine Einheit auf eine andere Kampfposition und verbraucht ihren Zug.;prototype_placeholder;description
+magical_shield;Magischer Schild;Der Magier erzeugt einen Schutzschild, der die Besatzung vor einem Teil des Schadens bewahrt.;prototype_placeholder;description
+fire_breath;Feueratem;Der Eleint greift mit einem Feuerstoss an.;prototype_placeholder;description
+undead_grasp;Knochenhieb;Ein Untoter greift einen Gegner im Nahkampf an.;prototype_placeholder;description
