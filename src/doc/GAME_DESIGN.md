@@ -81,7 +81,7 @@ Bei Treffern auf den Wagen gelten folgende im GDD genannte Schwellen:
 
 | Wagen-LP | Chance auf Ladungsverlust pro Treffer | Chance, dass Magier verletzt wird |
 |---|---:|---:|
-| ab 70 % | 20 % | nicht angegeben |
+| ab 70 % | 20 % |  0 % |
 | ab 50 % | 50 % | 20 % |
 | ab 20 % | 70 % | 50 % |
 
