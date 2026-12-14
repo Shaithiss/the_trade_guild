@@ -6,6 +6,8 @@ const TravelSystemScript = preload("res://scripts/travel_system.gd")
 
 @onready var content_label: Label = $Content/ContentLabel
 @onready var campaign_status_label: Label = $VBoxContainer/CampaignStatusLabel
+@onready var branch_panel: VBoxContainer = $Content/BranchPanel
+@onready var city_hotspots: Control = $CityHotspots
 @onready var trade_panel: VBoxContainer = $Content/TradePanel
 @onready var missions_container: VBoxContainer = $Content/TradePanel/MissionsContainer
 @onready var market_item_option: OptionButton = $Content/TradePanel/MarketItemOption
@@ -63,9 +65,21 @@ func _ready() -> void:
 
 
 func show_view(view_name: String) -> void:
+	branch_panel.visible = false
 	trade_panel.visible = false
 	travel_panel.visible = false
+	city_hotspots.visible = false
 	content_label.text = view_name
+
+
+func _on_city_overview_button_pressed() -> void:
+	show_view("Willkommen bei The Trade Guild")
+	city_hotspots.visible = true
+
+
+func _on_branch_office_button_pressed() -> void:
+	show_view("Zweigstelle")
+	branch_panel.visible = true
 
 
 func _refresh_campaign_status() -> void:

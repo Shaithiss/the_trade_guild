@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "theTradeGuildImageGenerator": {
+      "type": "stdio",
+      "command": "python",
+      "args": ["tools/cloudflare_image_mcp/server.py"],
+      "tools": ["generate_asset"]
+    }
+  }
+}

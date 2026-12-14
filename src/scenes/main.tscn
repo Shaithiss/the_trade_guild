@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://tnh50g7vo1ky"]
 
 [ext_resource type="Script" uid="uid://gormx74ism2g" path="res://scripts/main.gd" id="1_o5qli"]
+[ext_resource type="Texture2D" path="res://assets/environments/overworld/city_menu_background.jpg" id="2_city"]
 
 [node name="Main" type="Control" unique_id=1585381226]
 layout_mode = 3
@@ -11,14 +12,34 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_o5qli")
 
+[node name="CityBackground" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_city")
+expand_mode = 1
+stretch_mode = 6
+
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1019829842]
 layout_mode = 0
 offset_right = 360.0
-offset_bottom = 280.0
+offset_bottom = 420.0
 
 [node name="Label" type="Label" parent="VBoxContainer" unique_id=1898716849]
 layout_mode = 2
 text = "The Trade Guild"
+
+[node name="CityOverviewButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Stadtübersicht"
+
+[node name="BranchOfficeButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Zweigstelle"
 
 [node name="TradeDistrictButton" type="Button" parent="VBoxContainer" unique_id=188495512]
 layout_mode = 2
@@ -54,6 +75,26 @@ offset_bottom = -16.0
 layout_mode = 2
 text = "Willkommen bei The Trade Guild"
 horizontal_alignment = 1
+
+[node name="BranchPanel" type="VBoxContainer" parent="Content"]
+visible = false
+layout_mode = 2
+
+[node name="BranchDescription" type="Label" parent="Content/BranchPanel"]
+layout_mode = 2
+text = "Hier bereitest du Missionen, Wagen, Besatzung und Routen vor."
+
+[node name="BranchMissionsButton" type="Button" parent="Content/BranchPanel"]
+layout_mode = 2
+text = "Missionen und Einkauf"
+
+[node name="BranchWagonButton" type="Button" parent="Content/BranchPanel"]
+layout_mode = 2
+text = "Wagen und Besatzung"
+
+[node name="BranchRouteButton" type="Button" parent="Content/BranchPanel"]
+layout_mode = 2
+text = "Routenplanung"
 
 [node name="TradePanel" type="VBoxContainer" parent="Content"]
 visible = false
@@ -133,13 +174,63 @@ visible = false
 layout_mode = 2
 text = "Ereignis bestätigen"
 
+[node name="CityHotspots" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="TradeDistrictHotspotButton" type="Button" parent="CityHotspots"]
+layout_mode = 1
+anchor_left = 0.18
+anchor_top = 0.15
+anchor_right = 0.36
+anchor_bottom = 0.22
+text = "Handelsdistrikt"
+
+[node name="BranchOfficeHotspotButton" type="Button" parent="CityHotspots"]
+layout_mode = 1
+anchor_left = 0.43
+anchor_top = 0.34
+anchor_right = 0.59
+anchor_bottom = 0.41
+text = "Zweigstelle"
+
+[node name="MercenaryDistrictHotspotButton" type="Button" parent="CityHotspots"]
+layout_mode = 1
+anchor_left = 0.67
+anchor_top = 0.12
+anchor_right = 0.85
+anchor_bottom = 0.19
+text = "Söldnerdistrikt"
+
+[node name="WagonBuilderHotspotButton" type="Button" parent="CityHotspots"]
+layout_mode = 1
+anchor_left = 0.69
+anchor_top = 0.69
+anchor_right = 0.87
+anchor_bottom = 0.76
+text = "Wagenbauer"
+
+[connection signal="pressed" from="VBoxContainer/CityOverviewButton" to="." method="_on_city_overview_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/BranchOfficeButton" to="." method="_on_branch_office_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/TradeDistrictButton" to="." method="_on_trade_district_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/MercenaryDistrictButton" to="." method="_on_mercenary_district_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/WagonBuilderButton" to="." method="_on_wagon_builder_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/RoutePlanningButton" to="." method="_on_route_planning_button_pressed"]
+[connection signal="pressed" from="Content/BranchPanel/BranchMissionsButton" to="." method="_on_trade_district_button_pressed"]
+[connection signal="pressed" from="Content/BranchPanel/BranchWagonButton" to="." method="_on_wagon_builder_button_pressed"]
+[connection signal="pressed" from="Content/BranchPanel/BranchRouteButton" to="." method="_on_route_planning_button_pressed"]
 [connection signal="pressed" from="Content/TradePanel/PurchaseButton" to="." method="_on_purchase_button_pressed"]
 [connection signal="pressed" from="Content/TravelPanel/PlanRouteButton" to="." method="_on_plan_route_button_pressed"]
 [connection signal="pressed" from="Content/TravelPanel/StartTravelButton" to="." method="_on_start_travel_button_pressed"]
 [connection signal="pressed" from="Content/TravelPanel/PauseTravelButton" to="." method="_on_pause_travel_button_pressed"]
 [connection signal="pressed" from="Content/TravelPanel/AdvanceTravelDayButton" to="." method="_on_advance_travel_day_button_pressed"]
 [connection signal="pressed" from="Content/TravelPanel/ResolveTravelEventButton" to="." method="_on_resolve_travel_event_button_pressed"]
+[connection signal="pressed" from="CityHotspots/TradeDistrictHotspotButton" to="." method="_on_trade_district_button_pressed"]
+[connection signal="pressed" from="CityHotspots/BranchOfficeHotspotButton" to="." method="_on_branch_office_button_pressed"]
+[connection signal="pressed" from="CityHotspots/MercenaryDistrictHotspotButton" to="." method="_on_mercenary_district_button_pressed"]
+[connection signal="pressed" from="CityHotspots/WagonBuilderHotspotButton" to="." method="_on_wagon_builder_button_pressed"]

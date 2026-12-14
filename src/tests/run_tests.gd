@@ -393,8 +393,47 @@ func _test_main_scene() -> void:
 	root.add_child(main)
 	await process_frame
 
+	var city_background := main.get_node("CityBackground") as TextureRect
+	var city_hotspots := main.get_node("CityHotspots") as Control
+	_expect(city_background.texture != null, "main menu loads the city background")
+	_expect(city_hotspots.visible, "city hotspots are visible on the overview")
+
 	var status_label := main.get_node("VBoxContainer/CampaignStatusLabel") as Label
 	var content_label := main.get_node("Content/ContentLabel") as Label
+	var branch_hotspot := main.get_node(
+		"CityHotspots/BranchOfficeHotspotButton"
+	) as Button
+	branch_hotspot.emit_signal("pressed")
+	_expect(content_label.text == "Zweigstelle", "branch hotspot opens the branch office")
+	_expect(
+		(main.get_node("Content/BranchPanel") as VBoxContainer).visible,
+		"branch office displays its management actions"
+	)
+	_expect(not city_hotspots.visible, "opening a location hides city hotspots")
+
+	var branch_route_button := main.get_node(
+		"Content/BranchPanel/BranchRouteButton"
+	) as Button
+	branch_route_button.emit_signal("pressed")
+	_expect(
+		(main.get_node("Content/TravelPanel") as VBoxContainer).visible,
+		"branch office links to route planning"
+	)
+	var city_overview_button := main.get_node(
+		"VBoxContainer/CityOverviewButton"
+	) as Button
+	city_overview_button.emit_signal("pressed")
+	_expect(city_hotspots.visible, "city overview restores the hotspots")
+
+	var trade_hotspot := main.get_node(
+		"CityHotspots/TradeDistrictHotspotButton"
+	) as Button
+	trade_hotspot.emit_signal("pressed")
+	_expect(
+		content_label.text == "Handelsdistrikt",
+		"trade hotspot opens the CSV-defined district"
+	)
+
 	_expect(
 		(main.get_node("VBoxContainer/TradeDistrictButton") as Button).text == "Handelsdistrikt",
 		"district name is loaded from CSV"

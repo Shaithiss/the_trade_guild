@@ -13,6 +13,13 @@ Die Gewirre sollen eigene visuelle Atmosphären erhalten. Beispiele im GDD: feur
 - **Reise:** Route, Tagesfortschritt, Wagenstatus und Ereignisse.
 - **Kampf:** horizontale Kampfdarstellung mit Wagen und Einheiten.
 
+## Stadt-Hauptmenü
+
+Die Stadtkarte dient als Hauptmenü und bietet beschriftete, anklickbare Hotspots für
+Handelsdistrikt, Söldnerdistrikt, Wagenbauer und Zweigstelle. Die Zweigstelle verlinkt auf die
+vorhandenen Ansichten für Missionen/Einkauf, Wagen/Besatzung und Routenplanung. Eine
+Stadtübersicht-Schaltfläche führt zurück zur Karte.
+
 ## Kampf-UI
 
 Während eines Kampfes sollen mindestens sichtbar sein:
